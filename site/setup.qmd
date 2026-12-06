@@ -1,0 +1,33 @@
+---
+title: Setup
+---
+
+## Prepare Python
+
+Create a virtual environment on your laptop, activate it in your shell, and install OpenCV.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install opencv-python
+```
+
+On Windows PowerShell, create the environment with `py -m venv .venv` and use `.\.venv\Scripts\python.exe` in place of `python` in the installation and capture commands.
+
+## Save one camera frame
+
+1. [Download the frame capture script](downloads/capture-frame.py){download="capture-frame.py"} to your working folder.
+2. Point your webcam at a nearby object and run the command below from that folder. If your laptop asks for camera access, allow it for the terminal.
+3. Open `frame.png` and check that the object is visible and in focus. Try a second capture with the light moved.
+
+```bash
+python capture-frame.py 0 frame.png
+```
+
+If your computer has multiple cameras, try index `1` for the second. Use a new filename for each image you want to keep.
+
+## Use the lab station
+
+Connect the station camera using its USB data cable and use the stream address supplied at the bench in place of `0`. Put the stream address in quotes when entering the command. Connection steps for the shared camera are provisional pending the equipment pilot.
+
+Once you have a clear frame, continue to the [Week 1 lab](labs/week-01.qmd).

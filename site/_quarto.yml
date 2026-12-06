@@ -1,0 +1,29 @@
+project:
+  type: website
+  resources:
+    - downloads/capture-frame.py
+
+website:
+  title: "MECE E4614"
+  search: true
+  navbar:
+    left:
+      - text: Syllabus
+        href: index.qmd
+      - href: schedule.qmd
+      - href: labs/index.qmd
+      - href: projects.qmd
+      - href: setup.qmd
+  page-footer:
+    left: "MECE E4614 · Industrial Machine Vision"
+    right: "Spring 2027"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    code-copy: true
+
+execute:
+  enabled: false

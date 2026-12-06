@@ -1,0 +1,35 @@
+---
+title: Industrial Machine Vision
+subtitle: Columbia University · MECE E4614 · Spring 2027
+---
+
+- **Instructor** Changyao Chen
+- **Credits** 3 points
+- **Contact hours** 2.5 hours of lecture and 1 hour of lab per week
+
+Students build vision systems for industrial inspection and robotics, from choosing a camera and lighting a part to measuring the performance of a detector running on the camera. In teams of three, students capture their own images on a shared tabletop station, develop OpenCV and YOLO pipelines, and test those pipelines under changing conditions.
+
+[View the schedule](schedule.qmd) · [Set up your laptop](setup.qmd) · [Open the Week 1 lab](labs/week-01.qmd)
+
+## Prerequisites
+
+Basic Python programming, introductory calculus, and linear algebra. Prior exposure to industrial automation, such as MECE E4613, is recommended.
+
+## Learning outcomes
+
+By the end of the course, you should be able to:
+
+- Choose camera placement and illumination for an inspection task and document the conditions under which it works.
+- Build a classical OpenCV pipeline and quantify measurement error against a physical reference.
+- Train and evaluate an object detector, then measure changes in accuracy and latency after deployment to a camera.
+- Use vision outputs to make and validate an automation decision, such as counting a crossing or locating a part for a pick.
+
+## Assessment
+
+| Component | Weight |
+|---|---:|
+| Four foundational labs | 20% |
+| Classical vision midterm project | 25% |
+| YOLO implementation project | 20% |
+| Final capstone and industry presentation | 25% |
+| Participation and code reviews | 10% |

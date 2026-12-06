@@ -1,0 +1,19 @@
+---
+title: "Can a camera tell whether a kit is complete?"
+subtitle: Week 1 lab · 60 minutes
+---
+
+A packing station ships a tray with a washer in a marked pocket. A missing washer should send the tray to manual review. Your task is to specify what a camera must observe, make a first decision rule, and find a condition under which that rule fails. At your three-person station, use the mounted camera, a laptop, a washer or similar small part, paper, and a movable light. Draw a pocket on the paper and record which object you use.
+
+By the end of the session you should be able to draw the path from a physical part to a station action, distinguish inspection from recognition and tracking, and use a held-out trial to qualify a claim about performance.
+
+Before starting, follow [Setup](../setup.qmd) to save one frame.
+
+## Procedure
+
+1. **Set up and label (10 min).** Fix the camera above the pocket. Open the configured stream on the laptop and save a frame with OpenCV. Mark the tray orientation. Define “ship” as one washer wholly inside the pocket. Label each scene by physical inspection before capture.
+2. **Develop a rule (15 min).** Capture four development images, two ship and two review. Include an empty pocket with a washer beside it. Write a rule another team can execute on a still image, such as checking whether both the inner and outer rims are visible within the pocket. Specify what to do with ambiguous images. A human executing this rule is the first baseline.
+3. **Run a blind trial (20 min).** Freeze the rule. Have one partner stage and label 12 fresh scenes, three for each combination of lighting (overhead or side) and true action (ship or review). Reposition the tray between shots. Have another partner apply the rule in shuffled order without seeing the labels. Rotate camera operator, rule evaluator, and scene stager after every four scenes. Record image ID, lighting, true action, predicted action, and reason.
+4. **Debrief (15 min).** Count how often a review tray shipped and how often a good tray went to review. Report both counts with their respective denominators, overall and by lighting. Pick a failure or borderline image, propose a single physical change, and predict which error it should reduce. Save the original images for Week 2.
+
+**Hand in for discussion.** One page containing the frozen rule, a labeled station diagram, the results table, and a pair of images supporting your proposed change. Explain one limit on generalizing from a single part and a single station.

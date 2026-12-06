@@ -1,0 +1,15 @@
+---
+title: Projects
+---
+
+## Classical inspection midterm
+
+Develop an OpenCV pipeline that makes a pass or review decision for a constrained inspection task. At the Week 7 review, demonstrate it on unseen samples and explain a failure or borderline result.
+
+## YOLO implementation
+
+Train a small object detector on labeled images. Use the validation split to choose an operating threshold, then report performance on held-out samples. In Week 10, deploy a detector to the camera and compare errors and response time.
+
+## Capstone
+
+Demonstrate an end-to-end vision system for inspection or robotics. Prepare a design review in Week 13 and a live demonstration in Week 14. Show what the system can do with held-out samples and support your engineering choices with measurements.

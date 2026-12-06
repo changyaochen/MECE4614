@@ -1,0 +1,22 @@
+---
+title: Schedule
+---
+
+Spring 2027 · Meeting dates and rooms will be added when confirmed.
+
+| Week | Topic | Practice and deliverables |
+|---|---|---|
+| 1 | [Machine-vision workflow](labs/week-01.qmd) | Define an inspection decision and demonstrate how lighting changes its reliability. |
+| 2 | Images as data | Lab 1. Compare intensity distributions and document what a filter does to a small feature. |
+| 3 | Segmentation | Lab 2. Evaluate a mask and component count under two illumination conditions. |
+| 4 | Edges and geometric measurement | Lab 3. Estimate diameter in pixels and quantify sensitivity to edge selection. |
+| 5 | Camera setup and calibration | Lab 4. Convert pixels to millimeters and check error on an independently measured part. |
+| 6 | Classical industrial workflows | Combine localization, measurement, and pass/fail logic into a baseline. |
+| 7 | Classical vision midterm | Demonstrate the baseline on unseen parts and explain one failure. |
+| 8 | Learning-based methods | Write an annotation guide and split data by physical part or acquisition run. |
+| 9 | YOLO detection | Fine-tune a detector and choose an operating threshold using validation data. |
+| 10 | Deployment and performance | Compare detector accuracy and end-to-end latency before and after export on a named device. |
+| 11 | Tracking and scene logic | Count crossings and diagnose a missed or duplicated event. |
+| 12 | Vision for manipulation | Estimate a pick location and specify recovery when the target is occluded. |
+| 13 | Capstone design review | Present an unresolved failure, evidence for its cause, and a testable revision. |
+| 14 | Final demonstrations | Defend an end-to-end system using held-out results, timing measurements, and failure examples. |

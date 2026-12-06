@@ -1,0 +1,26 @@
+---
+title: Labs
+---
+
+## Opening lab
+
+[Week 1 · Can a camera tell whether a kit is complete?](week-01.qmd)
+
+Use the camera to test an inspection rule under two lighting conditions. Start with [Setup](../setup.qmd) and save a frame before collecting your samples.
+
+## Foundational labs
+
+| Week | Lab | What you will test |
+|---|---|---|
+| 2 | Lighting, noise, and filtering | Whether smoothing preserves a small feature under different lighting. |
+| 3 | Segmentation and counting | How lighting and touching parts affect masks and counts. |
+| 4 | Geometric measurement | How edge selection affects a diameter estimate. |
+| 5 | Calibration and verification | How closely an image-based measurement agrees with a physical reference. |
+
+## Later activities
+
+| Week | Activity | What you will test |
+|---|---|---|
+| 10 | On-camera YOLO inference | Which errors change after deployment and how long a live decision takes. |
+| 11 | Line-crossing counts | Whether each moving part generates exactly one event. |
+| 12 | Localization for manipulation | How accurately you can locate a part on a calibrated work surface. |
