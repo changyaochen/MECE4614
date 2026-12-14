@@ -17,11 +17,11 @@ The render produces HTML in `site/_site/`. Edit the `.qmd` files in `site/` for 
 
 ### Publish with GitHub Pages
 
-In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The published site can be public even when the source repository is private.
+The [publishing workflow](.github/workflows/publish.yml) runs when changes to `site/` or the workflow reach `master`. Quarto renders `site/` and pushes the generated files to the root of `gh-pages`. Edit the source files on a feature branch and open a pull request against `master`. The next publish replaces the generated files.
 
-The [Pages workflow](.github/workflows/pages.yml) checks the Quarto build on pull requests that change the site or workflow. Merging those changes into `master` publishes the contents of `site/_site/`, with `index.html` at the site root. The workflow uses the URL GitHub assigns to the repository.
+For initial setup, the remote `gh-pages` branch must exist before the workflow runs. If GitHub does not select it automatically, open **Settings → Pages → Build and deployment** and choose **Deploy from a branch → gh-pages → / (root)**. The published site can be public even when the source repository is private.
 
-To publish again after changing Pages settings, open **Actions → Publish Quarto site → Run workflow** and select `master`.
+To publish manually, open **Actions → Publish Quarto site → Run workflow** and select `master`.
 
 ## Renaming the course
 
