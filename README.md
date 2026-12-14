@@ -15,6 +15,14 @@ quarto render site
 
 The render produces HTML in `site/_site/`. Edit the `.qmd` files in `site/` for student-facing updates. The course map below records the original planning outline.
 
+### Publish with GitHub Pages
+
+In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The published site can be public even when the source repository is private.
+
+The [Pages workflow](.github/workflows/pages.yml) checks the Quarto build on pull requests that change the site or workflow. Merging those changes into `master` publishes the contents of `site/_site/`, with `index.html` at the site root. The workflow uses the URL GitHub assigns to the repository.
+
+To publish again after changing Pages settings, open **Actions → Publish Quarto site → Run workflow** and select `master`.
+
 ## Renaming the course
 
 The website builds from `site/` with relative links, so the checkout directory and GitHub repository can be renamed independently of the course materials. If the course number changes, update the title in this README, the site title and footer in `site/_quarto.yml`, and the subtitle in `site/index.qmd`. After renaming the GitHub repository, update the local Git remote and any published site links.
