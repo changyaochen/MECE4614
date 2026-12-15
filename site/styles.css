@@ -1,25 +1,29 @@
-:root {
-  --course-navy: #142e46;
+/* Match the compact MECE 4520 header and let the active theme set its colors. */
+#quarto-header .navbar {
+  min-height: 2.8rem;
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
 }
 
-.navbar {
-  background-color: var(--course-navy);
+#quarto-header .navbar-brand {
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
-.navbar .navbar-brand,
-.navbar .nav-link,
-.navbar #quarto-search.type-overlay .aa-Autocomplete svg.aa-SubmitIcon {
-  color: #fff;
+#quarto-header .quarto-color-scheme-toggle {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  min-height: 2rem;
+  text-decoration: none;
 }
 
-.navbar .navbar-toggler-icon {
-  filter: brightness(0) invert(1);
+#quarto-header .quarto-color-scheme-toggle::after {
+  content: "Dark mode";
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
-.navbar .nav-link:hover,
-.navbar .nav-link:focus-visible,
-.navbar .nav-link.active {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+#quarto-header .quarto-color-scheme-toggle.alternate::after {
+  content: "Light mode";
 }
