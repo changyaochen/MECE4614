@@ -2,35 +2,49 @@
 title: Setup
 ---
 
-## Prepare Python
+We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete the first two steps on the laptop you plan to use in class.
 
-Before the first lab, run the setup command for your operating system while connected to the internet. The installer uses [uv](https://docs.astral.sh/uv/) to download Python 3.11 and install OpenCV, NumPy, and Matplotlib at the versions recorded in the course's dependency lockfile. It also downloads the frame capture program and runs a software check.
+## 1. Set up your laptop
 
-### macOS and Linux
+### Open your CLI
 
-Open Terminal and copy the following commands.
+**macOS**
+
+Open the built-in Terminal app by searching for it in Spotlight (<kbd>⌘</kbd> + <kbd>Space</kbd>) or from **Applications → Utilities**. If you already use a terminal emulator such as Ghostty or iTerm2, you can use that as well.
+
+**Windows**
+
+On Windows 11, search for **Terminal** in the Start menu and open Windows Terminal. Select **Windows PowerShell** (or **PowerShell**) from the profile menu. You can also launch Windows PowerShell directly from the Start menu, including on Windows 10. [Windows Terminal guide](https://learn.microsoft.com/en-us/windows/terminal/get-started)
+
+### Run the course installer
+
+Our setup script uses [uv](https://docs.astral.sh/uv/) to find or install Python 3.13, install the required packages (OpenCV, NumPy, and Matplotlib), and download our starter programs. Your Python environment and lab files are set up in a dedicated course folder named `industrial-machine-vision` in your home directory.
+
+With an internet connection, copy and paste the entire code block for your operating system into the CLI.
+
+**macOS and Linux (Bash or Zsh)**
+
+The following command runs the installer in Bash. It also works from the default Zsh shell on macOS.
 
 ```bash
-base='https://raw.githubusercontent.com/changyaochen/MECE4614/master/site/downloads'
-curl -fsSL "$base/setup.sh" -o setup-imv.sh && bash setup-imv.sh "$base"
+curl -fsSL https://changyaochen.github.io/MECE4614/setup.sh | bash
 ```
 
-### Windows
-
-Open PowerShell and copy the following commands.
+**Windows (PowerShell)**
 
 ```powershell
-$base = 'https://raw.githubusercontent.com/changyaochen/MECE4614/master/site/downloads'
-& ([scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$base/setup.ps1"))) $base
+& ([scriptblock]::Create((irm -UseBasicParsing https://changyaochen.github.io/MECE4614/setup.ps1)))
 ```
 
-Look for `Setup complete` at the end. The course folder `industrial-machine-vision` will be in your home directory, with its own Python environment in `.venv`. You can run the same setup command again if an installation is interrupted or the course environment is updated. Files you create and edits to `capture-frame.py` are preserved.
+The installer checks that Python and the image-processing libraries work. When you see `Setup complete`, you are ready to proceed.
 
-If you have trouble, save the error message and bring it to the first lab. The source scripts are available as [macOS/Linux](downloads/setup.sh) and [Windows](downloads/setup.ps1) downloads.
+If the installation is interrupted, run the same commands again. We will also use these commands to update the course environment during the semester. Your captured images and edits to `capture-frame.py` are preserved.
 
-## Save one camera frame
+If you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for [macOS and Linux](setup.sh) or [Windows](setup.ps1).
 
-Point your laptop's webcam at a nearby object and run the command for your operating system. If your laptop asks for camera access, allow it for the terminal.
+## 2. Capture your first image
+
+Let's check that the Python environment can acquire and save an image. Point your laptop's webcam at a nearby object, then run the commands below. If your operating system asks for permission to access the camera, grant access to the terminal.
 
 **macOS and Linux**
 
@@ -46,12 +60,16 @@ cd "$env:USERPROFILE\industrial-machine-vision"
 .\.venv\Scripts\python.exe capture-frame.py 0 frame.png
 ```
 
-Open `frame.png` in the course folder and check that the object is visible and in focus. Try a second capture with the light moved.
+The program takes two arguments. `0` selects your default webcam, and `frame.png` specifies the output file. If you have more than one camera, try `1` to select another one.
 
-If your computer has multiple cameras, try index `1` for the second. Use a new filename for each image you want to keep.
+Open `frame.png` in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison.
 
-## Use the lab station
+## 3. Connect to the lab camera
 
-Connect the reCamera using its USB data cable. Open `http://192.168.42.1` in a browser to check the connection. Use the RTSP stream address supplied at the bench in place of `0` in the capture command. Put the stream address in quotes when entering the command. Connection steps for the shared camera are provisional pending the equipment pilot.
+During the first lab, each team will use a reCamera to acquire images of physical parts.
 
-Once you have a clear frame, continue to the [Week 1 lab](labs/week-01.qmd).
+1. Connect the camera to your laptop using the USB data cable provided at the station.
+2. Open [http://192.168.42.1](http://192.168.42.1) in your browser to check the connection to the camera.
+3. Run the same Python capture command you used in Step 2, replacing `0` with the RTSP stream address provided at the station. Enclose the address in quotes and choose a new output filename.
+
+Once you have acquired a clear image from the reCamera, continue to the [Week 1 lab](labs/week-01.qmd).

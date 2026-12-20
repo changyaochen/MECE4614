@@ -5,8 +5,8 @@ project:
     - downloads/check-setup.py
     - downloads/pyproject.toml
     - downloads/uv.lock
-    - downloads/setup.sh
-    - downloads/setup.ps1
+    - setup.sh
+    - setup.ps1
 
 website:
   title: "MECE E4614"

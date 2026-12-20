@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "site/downloads/**"
+      - "site/setup.sh"
+      - "site/setup.ps1"
       - ".github/workflows/student-setup.yml"
 
 permissions:
@@ -18,7 +20,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     env:
-      DOWNLOADS_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/site/downloads
+      SITE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/site
 
     steps:
       - name: Install and rerun (macOS and Linux)
@@ -26,10 +28,9 @@ jobs:
         shell: bash
         run: |
           export IMV_HOME="$RUNNER_TEMP/student setup"
-          curl -fsSL "$DOWNLOADS_URL/setup.sh" -o "$RUNNER_TEMP/setup.sh"
-          bash "$RUNNER_TEMP/setup.sh" "$DOWNLOADS_URL"
+          curl -fsSL "$SITE_URL/setup.sh" | bash -s -- "$SITE_URL/downloads"
           printf '\n# student edit\n' >> "$IMV_HOME/capture-frame.py"
-          bash "$RUNNER_TEMP/setup.sh" "$DOWNLOADS_URL"
+          curl -fsSL "$SITE_URL/setup.sh" | bash -s -- "$SITE_URL/downloads"
           grep -q '^# student edit$' "$IMV_HOME/capture-frame.py"
 
       - name: Install and rerun (Windows)
@@ -37,11 +38,11 @@ jobs:
         shell: powershell
         run: |
           $env:IMV_HOME = Join-Path $env:RUNNER_TEMP 'student setup'
-          $installer = [scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$env:DOWNLOADS_URL/setup.ps1"))
-          & $installer $env:DOWNLOADS_URL
+          $installer = [scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$env:SITE_URL/setup.ps1"))
+          & $installer "$env:SITE_URL/downloads"
           $capture = Join-Path $env:IMV_HOME 'capture-frame.py'
           Add-Content -LiteralPath $capture -Value '# student edit'
-          & $installer $env:DOWNLOADS_URL
+          & $installer "$env:SITE_URL/downloads"
           if (-not (Select-String -LiteralPath $capture -Pattern '^# student edit$' -Quiet)) {
               throw 'Rerunning setup replaced the student capture script.'
           }
