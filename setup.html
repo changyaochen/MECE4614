@@ -376,33 +376,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare-python" id="toc-prepare-python">Prepare Python</a></li>
-  <li><a href="#save-one-camera-frame" id="toc-save-one-camera-frame">Save one camera frame</a></li>
-  <li><a href="#use-the-lab-station" id="toc-use-the-lab-station">Use the lab station</a></li>
+  <li><a href="#set-up-your-laptop" id="toc-set-up-your-laptop">1. Set up your laptop</a></li>
+  <li><a href="#capture-your-first-image" id="toc-capture-your-first-image">2. Capture your first image</a></li>
+  <li><a href="#connect-to-the-lab-camera" id="toc-connect-to-the-lab-camera">3. Connect to the lab camera</a></li>
   </ul>
 </nav>
-<section id="prepare-python" class="level2">
-<h2 class="anchored" data-anchor-id="prepare-python">Prepare Python</h2>
-<p>Create a virtual environment on your laptop, activate it in your shell, and install OpenCV.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install opencv-python</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>On Windows PowerShell, create the environment with <code>py -m venv .venv</code> and use <code>.\.venv\Scripts\python.exe</code> in place of <code>python</code> in the installation and capture commands.</p>
+<p>We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete the first two steps on the laptop you plan to use in class.</p>
+<section id="set-up-your-laptop" class="level2">
+<h2 class="anchored" data-anchor-id="set-up-your-laptop">1. Set up your laptop</h2>
+<section id="open-your-cli" class="level3">
+<h3 class="anchored" data-anchor-id="open-your-cli">Open your CLI</h3>
+<p><strong>macOS</strong></p>
+<p>Open the built-in Terminal app by searching for it in Spotlight (<kbd>⌘</kbd> + <kbd>Space</kbd>) or from <strong>Applications → Utilities</strong>. If you already use a terminal emulator such as Ghostty or iTerm2, you can use that as well.</p>
+<p><strong>Windows</strong></p>
+<p>On Windows 11, search for <strong>Terminal</strong> in the Start menu and open Windows Terminal. Select <strong>Windows PowerShell</strong> (or <strong>PowerShell</strong>) from the profile menu. You can also launch Windows PowerShell directly from the Start menu, including on Windows 10. <a href="https://learn.microsoft.com/en-us/windows/terminal/get-started">Windows Terminal guide</a></p>
 </section>
-<section id="save-one-camera-frame" class="level2">
-<h2 class="anchored" data-anchor-id="save-one-camera-frame">Save one camera frame</h2>
+<section id="run-the-course-installer" class="level3">
+<h3 class="anchored" data-anchor-id="run-the-course-installer">Run the course installer</h3>
+<p>Our setup script uses <a href="https://docs.astral.sh/uv/">uv</a> to find or install Python 3.13, install the required packages (OpenCV, NumPy, and Matplotlib), and download our starter programs. Your Python environment and lab files are set up in a dedicated course folder named <code>industrial-machine-vision</code> in your home directory.</p>
+<p>With an internet connection, copy and paste the entire code block for your operating system into the CLI.</p>
+<p><strong>macOS and Linux (Bash or Zsh)</strong></p>
+<p>The following command runs the installer in Bash. It also works from the default Zsh shell on macOS.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://changyaochen.github.io/MECE4614/setup.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Windows (PowerShell)</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">([</span>scriptblock<span class="op">]::</span>Create<span class="op">((</span><span class="fu">irm</span> <span class="op">-</span>UseBasicParsing https<span class="op">://</span>changyaochen<span class="op">.</span><span class="fu">github</span><span class="op">.</span><span class="fu">io</span><span class="op">/</span>MECE4614<span class="op">/</span>setup<span class="op">.</span><span class="fu">ps1</span><span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The installer checks that Python and the image-processing libraries work. When you see <code>Setup complete</code>, you are ready to proceed.</p>
+<p>If the installation is interrupted, run the same commands again. We will also use these commands to update the course environment during the semester. Your captured images and edits to <code>capture-frame.py</code> are preserved.</p>
+<p>If you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for <a href="setup.sh">macOS and Linux</a> or <a href="setup.ps1">Windows</a>.</p>
+</section>
+</section>
+<section id="capture-your-first-image" class="level2">
+<h2 class="anchored" data-anchor-id="capture-your-first-image">2. Capture your first image</h2>
+<p>Let’s check that the Python environment can acquire and save an image. Point your laptop’s webcam at a nearby object, then run the commands below. If your operating system asks for permission to access the camera, grant access to the terminal.</p>
+<p><strong>macOS and Linux</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/industrial-machine-vision</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> capture-frame.py 0 frame.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Windows</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\industrial-machine-vision"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> capture-frame<span class="op">.</span><span class="fu">py</span> <span class="dv">0</span> frame<span class="op">.</span><span class="fu">png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The program takes two arguments. <code>0</code> selects your default webcam, and <code>frame.png</code> specifies the output file. If you have more than one camera, try <code>1</code> to select another one.</p>
+<p>Open <code>frame.png</code> in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison.</p>
+</section>
+<section id="connect-to-the-lab-camera" class="level2">
+<h2 class="anchored" data-anchor-id="connect-to-the-lab-camera">3. Connect to the lab camera</h2>
+<p>During the first lab, each team will use a reCamera to acquire images of physical parts.</p>
 <ol type="1">
-<li><a href="downloads/capture-frame.py" download="capture-frame.py">Download the frame capture script</a> to your working folder.</li>
-<li>Point your webcam at a nearby object and run the command below from that folder. If your laptop asks for camera access, allow it for the terminal.</li>
-<li>Open <code>frame.png</code> and check that the object is visible and in focus. Try a second capture with the light moved.</li>
+<li>Connect the camera to your laptop using the USB data cable provided at the station.</li>
+<li>Open <a href="http://192.168.42.1">http://192.168.42.1</a> in your browser to check the connection to the camera.</li>
+<li>Run the same Python capture command you used in Step 2, replacing <code>0</code> with the RTSP stream address provided at the station. Enclose the address in quotes and choose a new output filename.</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> capture-frame.py 0 frame.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If your computer has multiple cameras, try index <code>1</code> for the second. Use a new filename for each image you want to keep.</p>
-</section>
-<section id="use-the-lab-station" class="level2">
-<h2 class="anchored" data-anchor-id="use-the-lab-station">Use the lab station</h2>
-<p>Connect the station camera using its USB data cable and use the stream address supplied at the bench in place of <code>0</code>. Put the stream address in quotes when entering the command. Connection steps for the shared camera are provisional pending the equipment pilot.</p>
-<p>Once you have a clear frame, continue to the <a href="./labs/week-01.html">Week 1 lab</a>.</p>
+<p>Once you have acquired a clear image from the reCamera, continue to the <a href="./labs/week-01.html">Week 1 lab</a>.</p>
 
 
 </section>

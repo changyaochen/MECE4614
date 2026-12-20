@@ -67,28 +67,28 @@
     "href": "setup.html",
     "title": "Setup",
     "section": "",
-    "text": "Create a virtual environment on your laptop, activate it in your shell, and install OpenCV.\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install opencv-python\nOn Windows PowerShell, create the environment with py -m venv .venv and use .\\.venv\\Scripts\\python.exe in place of python in the installation and capture commands."
+    "text": "We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete the first two steps on the laptop you plan to use in class."
   },
   {
-    "objectID": "setup.html#prepare-python",
-    "href": "setup.html#prepare-python",
+    "objectID": "setup.html#set-up-your-laptop",
+    "href": "setup.html#set-up-your-laptop",
     "title": "Setup",
-    "section": "",
-    "text": "Create a virtual environment on your laptop, activate it in your shell, and install OpenCV.\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install opencv-python\nOn Windows PowerShell, create the environment with py -m venv .venv and use .\\.venv\\Scripts\\python.exe in place of python in the installation and capture commands."
+    "section": "1. Set up your laptop",
+    "text": "1. Set up your laptop\n\nOpen your CLI\nmacOS\nOpen the built-in Terminal app by searching for it in Spotlight (⌘ + Space) or from Applications → Utilities. If you already use a terminal emulator such as Ghostty or iTerm2, you can use that as well.\nWindows\nOn Windows 11, search for Terminal in the Start menu and open Windows Terminal. Select Windows PowerShell (or PowerShell) from the profile menu. You can also launch Windows PowerShell directly from the Start menu, including on Windows 10. Windows Terminal guide\n\n\nRun the course installer\nOur setup script uses uv to find or install Python 3.13, install the required packages (OpenCV, NumPy, and Matplotlib), and download our starter programs. Your Python environment and lab files are set up in a dedicated course folder named industrial-machine-vision in your home directory.\nWith an internet connection, copy and paste the entire code block for your operating system into the CLI.\nmacOS and Linux (Bash or Zsh)\nThe following command runs the installer in Bash. It also works from the default Zsh shell on macOS.\ncurl -fsSL https://changyaochen.github.io/MECE4614/setup.sh | bash\nWindows (PowerShell)\n& ([scriptblock]::Create((irm -UseBasicParsing https://changyaochen.github.io/MECE4614/setup.ps1)))\nThe installer checks that Python and the image-processing libraries work. When you see Setup complete, you are ready to proceed.\nIf the installation is interrupted, run the same commands again. We will also use these commands to update the course environment during the semester. Your captured images and edits to capture-frame.py are preserved.\nIf you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for macOS and Linux or Windows."
   },
   {
-    "objectID": "setup.html#save-one-camera-frame",
-    "href": "setup.html#save-one-camera-frame",
+    "objectID": "setup.html#capture-your-first-image",
+    "href": "setup.html#capture-your-first-image",
     "title": "Setup",
-    "section": "Save one camera frame",
-    "text": "Save one camera frame\n\nDownload the frame capture script to your working folder.\nPoint your webcam at a nearby object and run the command below from that folder. If your laptop asks for camera access, allow it for the terminal.\nOpen frame.png and check that the object is visible and in focus. Try a second capture with the light moved.\n\npython capture-frame.py 0 frame.png\nIf your computer has multiple cameras, try index 1 for the second. Use a new filename for each image you want to keep."
+    "section": "2. Capture your first image",
+    "text": "2. Capture your first image\nLet’s check that the Python environment can acquire and save an image. Point your laptop’s webcam at a nearby object, then run the commands below. If your operating system asks for permission to access the camera, grant access to the terminal.\nmacOS and Linux\ncd ~/industrial-machine-vision\n.venv/bin/python capture-frame.py 0 frame.png\nWindows\ncd \"$env:USERPROFILE\\industrial-machine-vision\"\n.\\.venv\\Scripts\\python.exe capture-frame.py 0 frame.png\nThe program takes two arguments. 0 selects your default webcam, and frame.png specifies the output file. If you have more than one camera, try 1 to select another one.\nOpen frame.png in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison."
   },
   {
-    "objectID": "setup.html#use-the-lab-station",
-    "href": "setup.html#use-the-lab-station",
+    "objectID": "setup.html#connect-to-the-lab-camera",
+    "href": "setup.html#connect-to-the-lab-camera",
     "title": "Setup",
-    "section": "Use the lab station",
-    "text": "Use the lab station\nConnect the station camera using its USB data cable and use the stream address supplied at the bench in place of 0. Put the stream address in quotes when entering the command. Connection steps for the shared camera are provisional pending the equipment pilot.\nOnce you have a clear frame, continue to the Week 1 lab."
+    "section": "3. Connect to the lab camera",
+    "text": "3. Connect to the lab camera\nDuring the first lab, each team will use a reCamera to acquire images of physical parts.\n\nConnect the camera to your laptop using the USB data cable provided at the station.\nOpen http://192.168.42.1 in your browser to check the connection to the camera.\nRun the same Python capture command you used in Step 2, replacing 0 with the RTSP stream address provided at the station. Enclose the address in quotes and choose a new output filename.\n\nOnce you have acquired a clear image from the reCamera, continue to the Week 1 lab."
   },
   {
     "objectID": "labs/week-01.html",
