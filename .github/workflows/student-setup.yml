@@ -1,0 +1,47 @@
+name: Test student setup
+
+on:
+  push:
+    paths:
+      - "site/downloads/**"
+      - ".github/workflows/student-setup.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      DOWNLOADS_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/site/downloads
+
+    steps:
+      - name: Install and rerun (macOS and Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          export IMV_HOME="$RUNNER_TEMP/student setup"
+          curl -fsSL "$DOWNLOADS_URL/setup.sh" -o "$RUNNER_TEMP/setup.sh"
+          bash "$RUNNER_TEMP/setup.sh" "$DOWNLOADS_URL"
+          printf '\n# student edit\n' >> "$IMV_HOME/capture-frame.py"
+          bash "$RUNNER_TEMP/setup.sh" "$DOWNLOADS_URL"
+          grep -q '^# student edit$' "$IMV_HOME/capture-frame.py"
+
+      - name: Install and rerun (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $env:IMV_HOME = Join-Path $env:RUNNER_TEMP 'student setup'
+          $installer = [scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$env:DOWNLOADS_URL/setup.ps1"))
+          & $installer $env:DOWNLOADS_URL
+          $capture = Join-Path $env:IMV_HOME 'capture-frame.py'
+          Add-Content -LiteralPath $capture -Value '# student edit'
+          & $installer $env:DOWNLOADS_URL
+          if (-not (Select-String -LiteralPath $capture -Pattern '^# student edit$' -Quiet)) {
+              throw 'Rerunning setup replaced the student capture script.'
+          }

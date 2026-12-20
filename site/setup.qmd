@@ -4,30 +4,54 @@ title: Setup
 
 ## Prepare Python
 
-Create a virtual environment on your laptop, activate it in your shell, and install OpenCV.
+Before the first lab, run the setup command for your operating system while connected to the internet. The installer uses [uv](https://docs.astral.sh/uv/) to download Python 3.11 and install OpenCV, NumPy, and Matplotlib at the versions recorded in the course's dependency lockfile. It also downloads the frame capture program and runs a software check.
+
+### macOS and Linux
+
+Open Terminal and copy the following commands.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install opencv-python
+base='https://raw.githubusercontent.com/changyaochen/MECE4614/master/site/downloads'
+curl -fsSL "$base/setup.sh" -o setup-imv.sh && bash setup-imv.sh "$base"
 ```
 
-On Windows PowerShell, create the environment with `py -m venv .venv` and use `.\.venv\Scripts\python.exe` in place of `python` in the installation and capture commands.
+### Windows
+
+Open PowerShell and copy the following commands.
+
+```powershell
+$base = 'https://raw.githubusercontent.com/changyaochen/MECE4614/master/site/downloads'
+& ([scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$base/setup.ps1"))) $base
+```
+
+Look for `Setup complete` at the end. The course folder `industrial-machine-vision` will be in your home directory, with its own Python environment in `.venv`. You can run the same setup command again if an installation is interrupted or the course environment is updated. Files you create and edits to `capture-frame.py` are preserved.
+
+If you have trouble, save the error message and bring it to the first lab. The source scripts are available as [macOS/Linux](downloads/setup.sh) and [Windows](downloads/setup.ps1) downloads.
 
 ## Save one camera frame
 
-1. [Download the frame capture script](downloads/capture-frame.py){download="capture-frame.py"} to your working folder.
-2. Point your webcam at a nearby object and run the command below from that folder. If your laptop asks for camera access, allow it for the terminal.
-3. Open `frame.png` and check that the object is visible and in focus. Try a second capture with the light moved.
+Point your laptop's webcam at a nearby object and run the command for your operating system. If your laptop asks for camera access, allow it for the terminal.
+
+**macOS and Linux**
 
 ```bash
-python capture-frame.py 0 frame.png
+cd ~/industrial-machine-vision
+.venv/bin/python capture-frame.py 0 frame.png
 ```
+
+**Windows**
+
+```powershell
+cd "$env:USERPROFILE\industrial-machine-vision"
+.\.venv\Scripts\python.exe capture-frame.py 0 frame.png
+```
+
+Open `frame.png` in the course folder and check that the object is visible and in focus. Try a second capture with the light moved.
 
 If your computer has multiple cameras, try index `1` for the second. Use a new filename for each image you want to keep.
 
 ## Use the lab station
 
-Connect the station camera using its USB data cable and use the stream address supplied at the bench in place of `0`. Put the stream address in quotes when entering the command. Connection steps for the shared camera are provisional pending the equipment pilot.
+Connect the reCamera using its USB data cable. Open `http://192.168.42.1` in a browser to check the connection. Use the RTSP stream address supplied at the bench in place of `0` in the capture command. Put the stream address in quotes when entering the command. Connection steps for the shared camera are provisional pending the equipment pilot.
 
 Once you have a clear frame, continue to the [Week 1 lab](labs/week-01.qmd).

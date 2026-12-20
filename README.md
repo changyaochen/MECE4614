@@ -15,6 +15,10 @@ quarto render site
 
 The render produces HTML in `site/_site/`. Edit the `.qmd` files in `site/` for student-facing updates. The course map below records the original planning outline.
 
+### Student Python environment
+
+The [setup page](site/setup.qmd) contains the installation commands for macOS, Windows and Linux. Both installers fetch the same `pyproject.toml` and `uv.lock` from `site/downloads/` on GitHub. To change package versions, edit `site/downloads/pyproject.toml` and regenerate the lockfile with `uv lock --directory site/downloads`. Commit both files together so students receive a reproducible environment. The setup workflow exercises the hosted installers on all three operating systems and verifies that rerunning setup preserves a student's capture script.
+
 ## Renaming the course
 
 The website builds from `site/` with relative links, so the checkout directory and GitHub repository can be renamed independently of the course materials. If the course number changes, update the title in this README, the site title and footer in `site/_quarto.yml`, and the subtitle in `site/index.qmd`. After renaming the GitHub repository, update the local Git remote and any published site links.
