@@ -1,0 +1,29 @@
+/* Match the compact MECE 4520 header and let the active theme set its colors. */
+#quarto-header .navbar {
+  min-height: 2.8rem;
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+#quarto-header .navbar-brand {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#quarto-header .quarto-color-scheme-toggle {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  min-height: 2rem;
+  text-decoration: none;
+}
+
+#quarto-header .quarto-color-scheme-toggle::after {
+  content: "Dark mode";
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+#quarto-header .quarto-color-scheme-toggle.alternate::after {
+  content: "Light mode";
+}
