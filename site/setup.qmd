@@ -2,32 +2,74 @@
 title: Setup
 ---
 
-## Prepare Python
+We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete the first two steps on the laptop you plan to use in class.
 
-Create a virtual environment on your laptop, activate it in your shell, and install OpenCV.
+## 1. Set up your laptop
+
+### Open your CLI
+
+**macOS**
+
+Open the built-in Terminal app by searching for it in Spotlight (<kbd>⌘</kbd> + <kbd>Space</kbd>) or from **Applications → Utilities**. If you already use a terminal emulator such as Ghostty or iTerm2, you can use that as well.
+
+**Windows**
+
+On Windows 11, search for **Terminal** in the Start menu and open Windows Terminal. Select **Windows PowerShell** (or **PowerShell**) from the profile menu. You can also launch Windows PowerShell directly from the Start menu, including on Windows 10. [Windows Terminal guide](https://learn.microsoft.com/en-us/windows/terminal/get-started)
+
+### Run the course installer
+
+Our setup script uses [uv](https://docs.astral.sh/uv/) to find or install Python 3.13, install the required packages (OpenCV, NumPy, and Matplotlib), and download our starter programs. Your Python environment and lab files are set up in a dedicated course folder named `industrial-machine-vision` in your home directory.
+
+With an internet connection, copy and paste the entire code block for your operating system into the CLI.
+
+**macOS and Linux (Bash or Zsh)**
+
+The following command runs the installer in Bash. It also works from the default Zsh shell on macOS.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install opencv-python
+curl -fsSL https://changyaochen.github.io/MECE4614/setup.sh | bash
 ```
 
-On Windows PowerShell, create the environment with `py -m venv .venv` and use `.\.venv\Scripts\python.exe` in place of `python` in the installation and capture commands.
+**Windows (PowerShell)**
 
-## Save one camera frame
+```powershell
+& ([scriptblock]::Create((irm -UseBasicParsing https://changyaochen.github.io/MECE4614/setup.ps1)))
+```
 
-1. [Download the frame capture script](downloads/capture-frame.py){download="capture-frame.py"} to your working folder.
-2. Point your webcam at a nearby object and run the command below from that folder. If your laptop asks for camera access, allow it for the terminal.
-3. Open `frame.png` and check that the object is visible and in focus. Try a second capture with the light moved.
+The installer checks that Python and the image-processing libraries work. When you see `Setup complete`, you are ready to proceed.
+
+If the installation is interrupted, run the same commands again. We will also use these commands to update the course environment during the semester. Your captured images and edits to `capture-frame.py` are preserved.
+
+If you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for [macOS and Linux](setup.sh) or [Windows](setup.ps1).
+
+## 2. Capture your first image
+
+Let's check that the Python environment can acquire and save an image. Point your laptop's webcam at a nearby object, then run the commands below. If your operating system asks for permission to access the camera, grant access to the terminal.
+
+**macOS and Linux**
 
 ```bash
-python capture-frame.py 0 frame.png
+cd ~/industrial-machine-vision
+.venv/bin/python capture-frame.py 0 frame.png
 ```
 
-If your computer has multiple cameras, try index `1` for the second. Use a new filename for each image you want to keep.
+**Windows**
 
-## Use the lab station
+```powershell
+cd "$env:USERPROFILE\industrial-machine-vision"
+.\.venv\Scripts\python.exe capture-frame.py 0 frame.png
+```
 
-Connect the station camera using its USB data cable and use the stream address supplied at the bench in place of `0`. Put the stream address in quotes when entering the command. Connection steps for the shared camera are provisional pending the equipment pilot.
+The program takes two arguments. `0` selects your default webcam, and `frame.png` specifies the output file. If you have more than one camera, try `1` to select another one.
 
-Once you have a clear frame, continue to the [Week 1 lab](labs/week-01.qmd).
+Open `frame.png` in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison.
+
+## 3. Connect to the lab camera
+
+During the first lab, each team will use a reCamera to acquire images of physical parts.
+
+1. Connect the camera to your laptop using the USB data cable provided at the station.
+2. Open [http://192.168.42.1](http://192.168.42.1) in your browser to check the connection to the camera.
+3. Run the same Python capture command you used in Step 2, replacing `0` with the RTSP stream address provided at the station. Enclose the address in quotes and choose a new output filename.
+
+Once you have acquired a clear image from the reCamera, continue to the [Week 1 lab](labs/week-01.qmd).

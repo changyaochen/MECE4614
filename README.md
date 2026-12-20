@@ -15,6 +15,12 @@ quarto render site
 
 The render produces HTML in `site/_site/`. Edit the `.qmd` files in `site/` for student-facing updates. The course map below records the original planning outline.
 
+### Student Python environment
+
+The [setup page](site/setup.qmd) contains the installation commands for macOS, Windows and Linux. The installers, `site/setup.sh` and `site/setup.ps1`, are published at the root of the course website. Both fetch the same `pyproject.toml` and `uv.lock` from its `downloads/` directory. To change package versions, edit `site/downloads/pyproject.toml` and regenerate the lockfile with `uv lock --directory site/downloads`. The installers pin uv to a tested release. Update its version in both scripts together and rerun the setup workflow when upgrading uv. The setup workflow exercises the hosted installers on all three operating systems and verifies that rerunning setup preserves a student's capture script.
+
+To test locally before publication, run `bash site/setup.sh` from the repository root on macOS or Linux, or execute `site/setup.ps1` from PowerShell on Windows. When run from the checkout, the installer uses the adjacent `site/downloads/` directory. Set `IMV_HOME` to a separate course folder for an isolated test.
+
 ### Publish with GitHub Pages
 
 The [publishing workflow](.github/workflows/publish.yml) runs when changes to `site/` or the workflow reach `master`. Quarto renders `site/` and pushes the generated files to the root of `gh-pages`. Edit the source files on a feature branch and open a pull request against `master`. The next publish replaces the generated files.
@@ -25,7 +31,7 @@ To publish manually, open **Actions → Publish Quarto site → Run workflow** a
 
 ## Renaming the course
 
-The website builds from `site/` with relative links, so the checkout directory and GitHub repository can be renamed independently of the course materials. If the course number changes, update the title in this README, the site title and footer in `site/_quarto.yml`, and the subtitle in `site/index.qmd`. After renaming the GitHub repository, update the local Git remote and any published site links.
+The website builds from `site/` with relative links, so the checkout directory and GitHub repository can be renamed independently of the course materials. If the course number changes, update the title in this README, the site title and footer in `site/_quarto.yml`, and the subtitle in `site/index.qmd`. After renaming the GitHub repository, update the local Git remote, the installer URLs in `site/setup.qmd`, the default download URLs in `site/setup.sh` and `site/setup.ps1`, and any published site links.
 
 ## Course map
 

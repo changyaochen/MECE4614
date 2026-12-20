@@ -2,6 +2,11 @@ project:
   type: website
   resources:
     - downloads/capture-frame.py
+    - downloads/check-setup.py
+    - downloads/pyproject.toml
+    - downloads/uv.lock
+    - setup.sh
+    - setup.ps1
 
 website:
   title: "MECE E4614"
