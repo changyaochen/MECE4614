@@ -29,9 +29,15 @@ jobs:
         run: |
           export IMV_HOME="$RUNNER_TEMP/student setup"
           curl -fsSL "$SITE_URL/setup.sh" | bash -s -- "$SITE_URL/downloads"
-          printf '\n# student edit\n' >> "$IMV_HOME/capture-frame.py"
-          curl -fsSL "$SITE_URL/setup.sh" | bash -s -- "$SITE_URL/downloads"
-          grep -q '^# student edit$' "$IMV_HOME/capture-frame.py"
+          printf 'student work\n' > "$IMV_HOME/capture-frame.py"
+          printf '\n# stale version\n' >> "$IMV_HOME/course-check-camera.py"
+          printf '\n# stale version\n' >> "$IMV_HOME/update.sh"
+          IMV_SITE_URL="$SITE_URL" bash "$IMV_HOME/update.sh"
+          grep -q '^student work$' "$IMV_HOME/capture-frame.py"
+          if grep -q '^# stale version$' "$IMV_HOME/course-check-camera.py" "$IMV_HOME/update.sh"; then
+            echo 'The course update did not refresh a managed file.' >&2
+            exit 1
+          fi
 
       - name: Install and rerun (Windows)
         if: runner.os == 'Windows'
@@ -41,8 +47,21 @@ jobs:
           $installer = [scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$env:SITE_URL/setup.ps1"))
           & $installer "$env:SITE_URL/downloads"
           $capture = Join-Path $env:IMV_HOME 'capture-frame.py'
-          Add-Content -LiteralPath $capture -Value '# student edit'
-          & $installer "$env:SITE_URL/downloads"
-          if (-not (Select-String -LiteralPath $capture -Pattern '^# student edit$' -Quiet)) {
-              throw 'Rerunning setup replaced the student capture script.'
+          $cameraCheck = Join-Path $env:IMV_HOME 'course-check-camera.py'
+          $updater = Join-Path $env:IMV_HOME 'update.ps1'
+          Set-Content -LiteralPath $capture -Value 'student work'
+          Add-Content -LiteralPath $cameraCheck -Value '# stale version'
+          Add-Content -LiteralPath $updater -Value '# stale version'
+          $env:IMV_SITE_URL = $env:SITE_URL
+          Push-Location -LiteralPath $env:IMV_HOME
+          try {
+              & ([scriptblock]::Create((Get-Content -Raw -LiteralPath .\update.ps1)))
+          } finally {
+              Pop-Location
+          }
+          if (-not (Select-String -LiteralPath $capture -Pattern '^student work$' -Quiet)) {
+              throw 'Rerunning setup replaced the existing student file.'
+          }
+          if (Select-String -LiteralPath $cameraCheck, $updater -Pattern '^# stale version$' -Quiet) {
+              throw 'The course update did not refresh a managed file.'
           }

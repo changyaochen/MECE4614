@@ -1,37 +1,40 @@
 project:
   type: website
   resources:
-    - downloads/capture-frame.py
+    - downloads/course-check-camera.py
     - downloads/check-setup.py
     - downloads/pyproject.toml
     - downloads/uv.lock
+    - downloads/update.sh
+    - downloads/update.ps1
     - setup.sh
     - setup.ps1
 
 website:
-  title: "MECE E4614"
+  title: "MECE E4900E"
   search: true
   navbar:
     title: "📷"
     left:
-      - text: Syllabus
+      - text: Home
         href: index.qmd
-      - href: schedule.qmd
-      - href: labs/index.qmd
-      - href: projects.qmd
-      - href: setup.qmd
+      - text: Setup
+        href: setup.qmd
+      - text: Lab 1
+      - text: Lab 2
   page-footer:
-    left: "MECE E4614 · Industrial Machine Vision"
+    left: "MECE E4900E · Industrial Machine Vision"
     right: "Spring 2027"
 
 format:
   html:
     theme:
-      light: [materia, typography.scss]
+      light: [flatly, typography.scss, light-theme.scss]
       dark: [darkly, typography.scss]
     syntax-highlighting: arrow
     respect-user-color-scheme: true
     css: styles.css
+    include-after-body: assets/navbar-fit.html
     toc: true
     toc-location: body
     toc-title: "On this page"

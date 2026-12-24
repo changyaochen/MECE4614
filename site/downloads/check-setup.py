@@ -5,6 +5,8 @@ import sys
 import cv2
 import matplotlib
 import numpy as np
+import ultralytics
+from ultralytics import YOLO
 
 
 def main():
@@ -12,6 +14,7 @@ def main():
     print(f"OpenCV {cv2.__version__}")
     print(f"NumPy {np.__version__}")
     print(f"Matplotlib {matplotlib.__version__}")
+    print(f"Ultralytics {ultralytics.__version__} ({YOLO.__name__} available)")
 
     if not cv2.videoio_registry.hasBackend(cv2.CAP_FFMPEG):
         raise RuntimeError("OpenCV's FFmpeg video backend is unavailable.")
