@@ -29,7 +29,7 @@ website:
 format:
   html:
     theme:
-      light: [flatly, typography.scss]
+      light: [flatly, typography.scss, light-theme.scss]
       dark: [darkly, typography.scss]
     syntax-highlighting: arrow
     respect-user-color-scheme: true
