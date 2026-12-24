@@ -55,10 +55,7 @@ download_course_files() {
     local course_folder=$2
     local stage_folder=$3
     local file
-    local -a files=(pyproject.toml uv.lock check-setup.py)
-    if [[ ! -e "$course_folder/capture-frame.py" ]]; then
-        files+=(capture-frame.py)
-    fi
+    local -a files=(pyproject.toml uv.lock check-setup.py course-check-camera.py update.sh update.ps1)
 
     # Fetch all files before replacing the environment configuration.
     for file in "${files[@]}"; do
@@ -71,9 +68,6 @@ download_course_files() {
     done
 
     for file in "${files[@]}"; do
-        if [[ "$file" == capture-frame.py && -e "$course_folder/$file" ]]; then
-            continue
-        fi
         mv "$stage_folder/$file" "$course_folder/$file"
     done
 }
@@ -115,7 +109,21 @@ main() (
         exit 1
     fi
 
-    local course_folder=${IMV_HOME:-"$HOME/$COURSE_FOLDER_NAME"}
+    local default_folder="$HOME/$COURSE_FOLDER_NAME"
+    local course_folder=${IMV_HOME:-}
+    if [[ -z "$course_folder" ]]; then
+        if { exec 3<>/dev/tty; } 2>/dev/null; then
+            printf 'Project directory [%s]: ' "$default_folder" >&3
+            IFS= read -r course_folder <&3 || course_folder=''
+            exec 3>&-
+        fi
+        course_folder=${course_folder:-$default_folder}
+    fi
+    if [[ "$course_folder" == '~' ]]; then
+        course_folder=$HOME
+    elif [[ "$course_folder" == '~/'* ]]; then
+        course_folder="$HOME/${course_folder:2}"
+    fi
     mkdir -p "$course_folder"
     cd "$course_folder"
     course_folder=$(pwd -P)
@@ -132,6 +140,7 @@ main() (
 
     echo "📦 [2/4] Downloading course files..."
     download_course_files "$downloads_source" "$course_folder" "$stage_folder"
+    rm -rf -- "$stage_folder"
 
     echo "🐍 [3/4] Setting up Python $PYTHON_VERSION and the locked packages..."
     UV_PROJECT_ENVIRONMENT=.venv "$tools_folder/uv" sync \
@@ -142,7 +151,7 @@ main() (
 
     printf "\n✅ Setup complete. To capture an image from your laptop's webcam:\n"
     printf '  cd %q\n' "$course_folder"
-    echo '  .venv/bin/python capture-frame.py 0 frame.png'
+    echo '  .venv/bin/python course-check-camera.py 0 frame.png'
 )
 
 main "$@"

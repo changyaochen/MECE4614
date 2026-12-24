@@ -1,4 +1,4 @@
-# MECE E4614 · Industrial Machine Vision
+# MECE E4900E · Industrial Machine Vision
 
 Spring 2027 · Changyao Chen · 3 points · 2.5 hours of lecture and 1 hour of lab per week
 
@@ -17,7 +17,7 @@ The render produces HTML in `site/_site/`. Edit the `.qmd` files in `site/` for 
 
 ### Student Python environment
 
-The [setup page](site/setup.qmd) contains the installation commands for macOS, Windows and Linux. The installers, `site/setup.sh` and `site/setup.ps1`, are published at the root of the course website. Both fetch the same `pyproject.toml` and `uv.lock` from its `downloads/` directory. To change package versions, edit `site/downloads/pyproject.toml` and regenerate the lockfile with `uv lock --directory site/downloads`. The installers pin uv to a tested release. Update its version in both scripts together and rerun the setup workflow when upgrading uv. The setup workflow exercises the hosted installers on all three operating systems and verifies that rerunning setup preserves a student's capture script.
+The [setup page](site/setup.qmd) contains the installation commands for macOS, Windows and Linux. The installers, `site/setup.sh` and `site/setup.ps1`, are published at the root of the course website. Both fetch the same `pyproject.toml` and `uv.lock` from its `downloads/` directory. To change package versions, edit `site/downloads/pyproject.toml` and regenerate the lockfile with `uv lock --directory site/downloads`. The installers pin uv to a tested release. Update its version in both scripts together and rerun the setup workflow when upgrading uv. The setup workflow exercises the hosted installers on all three operating systems and verifies that rerunning setup updates the camera check while preserving student files.
 
 To test locally before publication, run `bash site/setup.sh` from the repository root on macOS or Linux, or execute `site/setup.ps1` from PowerShell on Windows. When run from the checkout, the installer uses the adjacent `site/downloads/` directory. Set `IMV_HOME` to a separate course folder for an isolated test.
 
@@ -35,7 +35,7 @@ The website builds from `site/` with relative links, so the checkout directory a
 
 ## Course map
 
-The third column proposes evidence students can produce each week. Start with the [opening lesson and lab](week-01.md).
+The third column proposes evidence students can produce each week. Start with the [opening lesson and lab](planning/week-01.md).
 
 | Week | Topic | Suggested evidence of learning |
 |---|---|---|
@@ -64,4 +64,4 @@ The third column proposes evidence students can produce each week. Start with th
 | Final capstone and industry presentation | 25% |
 | Participation and code reviews | 10% |
 
-The [equipment plan](equipment.md) proposes ten mounted camera stations for 30 students, with laptop-based OpenCV processing and a deployment lab on the camera itself. Caper AI and Dyna Robotics are prospective contributors. The opening activity can run with a phone or webcam.
+The [equipment plan](planning/equipment.md) proposes ten mounted camera stations for 30 students, with laptop-based OpenCV processing and a deployment lab on the camera itself. Caper AI and Dyna Robotics are prospective contributors. The opening activity can run with a phone or webcam.
