@@ -1,31 +1,10 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Industrial Machine Vision",
+    "objectID": "schedule.html",
+    "href": "schedule.html",
+    "title": "Schedule",
     "section": "",
-    "text": "Instructor Changyao Chen\nCredits 3 points\nContact hours 2.5 hours of lecture and 1 hour of lab per week\nStudents build vision systems for industrial inspection and robotics, from choosing a camera and lighting a part to measuring the performance of a detector running on the camera. In teams of three, students capture their own images on a shared tabletop station, develop OpenCV and YOLO pipelines, and test those pipelines under changing conditions.\nView the schedule · Set up your laptop · Open the Week 1 lab"
-  },
-  {
-    "objectID": "index.html#prerequisites",
-    "href": "index.html#prerequisites",
-    "title": "Industrial Machine Vision",
-    "section": "Prerequisites",
-    "text": "Prerequisites\nBasic Python programming, introductory calculus, and linear algebra. Prior exposure to industrial automation, such as MECE E4613, is recommended."
-  },
-  {
-    "objectID": "index.html#learning-outcomes",
-    "href": "index.html#learning-outcomes",
-    "title": "Industrial Machine Vision",
-    "section": "Learning outcomes",
-    "text": "Learning outcomes\nBy the end of the course, you should be able to:\n\nChoose camera placement and illumination for an inspection task and document the conditions under which it works.\nBuild a classical OpenCV pipeline and quantify measurement error against a physical reference.\nTrain and evaluate an object detector, then measure changes in accuracy and latency after deployment to a camera.\nUse vision outputs to make and validate an automation decision, such as counting a crossing or locating a part for a pick."
-  },
-  {
-    "objectID": "index.html#assessment",
-    "href": "index.html#assessment",
-    "title": "Industrial Machine Vision",
-    "section": "Assessment",
-    "text": "Assessment\n\n\n\nComponent\nWeight\n\n\n\n\nFour foundational labs\n20%\n\n\nClassical vision midterm project\n25%\n\n\nYOLO implementation project\n20%\n\n\nFinal capstone and industry presentation\n25%\n\n\nParticipation and code reviews\n10%"
+    "text": "Spring 2027 · Meeting dates and rooms will be added when confirmed.\n\n\n\nWeek\nTopic\nPractice and deliverables\n\n\n\n\n1\nMachine-vision workflow\nDefine an inspection decision and demonstrate how lighting changes its reliability.\n\n\n2\nImages as data\nLab 1. Compare intensity distributions and document what a filter does to a small feature.\n\n\n3\nSegmentation\nLab 2. Evaluate a mask and component count under two illumination conditions.\n\n\n4\nEdges and geometric measurement\nLab 3. Estimate diameter in pixels and quantify sensitivity to edge selection.\n\n\n5\nCamera setup and calibration\nLab 4. Convert pixels to millimeters and check error on an independently measured part.\n\n\n6\nClassical industrial workflows\nCombine localization, measurement, and pass/fail logic into a baseline.\n\n\n7\nClassical vision midterm\nDemonstrate the baseline on unseen parts and explain one failure.\n\n\n8\nLearning-based methods\nWrite an annotation guide and split data by physical part or acquisition run.\n\n\n9\nYOLO detection\nFine-tune a detector and choose an operating threshold using validation data.\n\n\n10\nDeployment and performance\nCompare detector accuracy and end-to-end latency before and after export on a named device.\n\n\n11\nTracking and scene logic\nCount crossings and diagnose a missed or duplicated event.\n\n\n12\nVision for manipulation\nEstimate a pick location and specify recovery when the target is occluded.\n\n\n13\nCapstone design review\nPresent an unresolved failure, evidence for its cause, and a testable revision.\n\n\n14\nFinal demonstrations\nDefend an end-to-end system using held-out results, timing measurements, and failure examples."
   },
   {
     "objectID": "labs/index.html",
@@ -56,55 +35,6 @@
     "text": "Later activities\n\n\n\n\n\n\n\n\nWeek\nActivity\nWhat you will test\n\n\n\n\n10\nOn-camera YOLO inference\nWhich errors change after deployment and how long a live decision takes.\n\n\n11\nLine-crossing counts\nWhether each moving part generates exactly one event.\n\n\n12\nLocalization for manipulation\nHow accurately you can locate a part on a calibrated work surface."
   },
   {
-    "objectID": "schedule.html",
-    "href": "schedule.html",
-    "title": "Schedule",
-    "section": "",
-    "text": "Spring 2027 · Meeting dates and rooms will be added when confirmed.\n\n\n\nWeek\nTopic\nPractice and deliverables\n\n\n\n\n1\nMachine-vision workflow\nDefine an inspection decision and demonstrate how lighting changes its reliability.\n\n\n2\nImages as data\nLab 1. Compare intensity distributions and document what a filter does to a small feature.\n\n\n3\nSegmentation\nLab 2. Evaluate a mask and component count under two illumination conditions.\n\n\n4\nEdges and geometric measurement\nLab 3. Estimate diameter in pixels and quantify sensitivity to edge selection.\n\n\n5\nCamera setup and calibration\nLab 4. Convert pixels to millimeters and check error on an independently measured part.\n\n\n6\nClassical industrial workflows\nCombine localization, measurement, and pass/fail logic into a baseline.\n\n\n7\nClassical vision midterm\nDemonstrate the baseline on unseen parts and explain one failure.\n\n\n8\nLearning-based methods\nWrite an annotation guide and split data by physical part or acquisition run.\n\n\n9\nYOLO detection\nFine-tune a detector and choose an operating threshold using validation data.\n\n\n10\nDeployment and performance\nCompare detector accuracy and end-to-end latency before and after export on a named device.\n\n\n11\nTracking and scene logic\nCount crossings and diagnose a missed or duplicated event.\n\n\n12\nVision for manipulation\nEstimate a pick location and specify recovery when the target is occluded.\n\n\n13\nCapstone design review\nPresent an unresolved failure, evidence for its cause, and a testable revision.\n\n\n14\nFinal demonstrations\nDefend an end-to-end system using held-out results, timing measurements, and failure examples."
-  },
-  {
-    "objectID": "setup.html",
-    "href": "setup.html",
-    "title": "Setup",
-    "section": "",
-    "text": "We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete the first two steps on the laptop you plan to use in class."
-  },
-  {
-    "objectID": "setup.html#set-up-your-laptop",
-    "href": "setup.html#set-up-your-laptop",
-    "title": "Setup",
-    "section": "1. Set up your laptop",
-    "text": "1. Set up your laptop\n\nOpen your CLI\nmacOS\nOpen the built-in Terminal app by searching for it in Spotlight (⌘ + Space) or from Applications → Utilities. If you already use a terminal emulator such as Ghostty or iTerm2, you can use that as well.\nWindows\nOn Windows 11, search for Terminal in the Start menu and open Windows Terminal. Select Windows PowerShell (or PowerShell) from the profile menu. You can also launch Windows PowerShell directly from the Start menu, including on Windows 10. Windows Terminal guide\n\n\nRun the course installer\nOur setup script uses uv to find or install Python 3.13, install the required packages (OpenCV, NumPy, and Matplotlib), and download our starter programs. Your Python environment and lab files are set up in a dedicated course folder named industrial-machine-vision in your home directory.\nWith an internet connection, copy and paste the entire code block for your operating system into the CLI.\nmacOS and Linux (Bash or Zsh)\nThe following command runs the installer in Bash. It also works from the default Zsh shell on macOS.\ncurl -fsSL https://changyaochen.github.io/MECE4614/setup.sh | bash\nWindows (PowerShell)\n& ([scriptblock]::Create((irm -UseBasicParsing https://changyaochen.github.io/MECE4614/setup.ps1)))\nThe installer checks that Python and the image-processing libraries work. When you see Setup complete, you are ready to proceed.\nIf the installation is interrupted, run the same commands again. We will also use these commands to update the course environment during the semester. Your captured images and edits to capture-frame.py are preserved.\nIf you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for macOS and Linux or Windows."
-  },
-  {
-    "objectID": "setup.html#capture-your-first-image",
-    "href": "setup.html#capture-your-first-image",
-    "title": "Setup",
-    "section": "2. Capture your first image",
-    "text": "2. Capture your first image\nLet’s check that the Python environment can acquire and save an image. Point your laptop’s webcam at a nearby object, then run the commands below. If your operating system asks for permission to access the camera, grant access to the terminal.\nmacOS and Linux\ncd ~/industrial-machine-vision\n.venv/bin/python capture-frame.py 0 frame.png\nWindows\ncd \"$env:USERPROFILE\\industrial-machine-vision\"\n.\\.venv\\Scripts\\python.exe capture-frame.py 0 frame.png\nThe program takes two arguments. 0 selects your default webcam, and frame.png specifies the output file. If you have more than one camera, try 1 to select another one.\nOpen frame.png in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison."
-  },
-  {
-    "objectID": "setup.html#connect-to-the-lab-camera",
-    "href": "setup.html#connect-to-the-lab-camera",
-    "title": "Setup",
-    "section": "3. Connect to the lab camera",
-    "text": "3. Connect to the lab camera\nDuring the first lab, each team will use a reCamera to acquire images of physical parts.\n\nConnect the camera to your laptop using the USB data cable provided at the station.\nOpen http://192.168.42.1 in your browser to check the connection to the camera.\nRun the same Python capture command you used in Step 2, replacing 0 with the RTSP stream address provided at the station. Enclose the address in quotes and choose a new output filename.\n\nOnce you have acquired a clear image from the reCamera, continue to the Week 1 lab."
-  },
-  {
-    "objectID": "labs/week-01.html",
-    "href": "labs/week-01.html",
-    "title": "Can a camera tell whether a kit is complete?",
-    "section": "",
-    "text": "A packing station ships a tray with a washer in a marked pocket. A missing washer should send the tray to manual review. Your task is to specify what a camera must observe, make a first decision rule, and find a condition under which that rule fails. At your three-person station, use the mounted camera, a laptop, a washer or similar small part, paper, and a movable light. Draw a pocket on the paper and record which object you use.\nBy the end of the session you should be able to draw the path from a physical part to a station action, distinguish inspection from recognition and tracking, and use a held-out trial to qualify a claim about performance.\nBefore starting, follow Setup to save one frame."
-  },
-  {
-    "objectID": "labs/week-01.html#procedure",
-    "href": "labs/week-01.html#procedure",
-    "title": "Can a camera tell whether a kit is complete?",
-    "section": "Procedure",
-    "text": "Procedure\n\nSet up and label (10 min). Fix the camera above the pocket. Open the configured stream on the laptop and save a frame with OpenCV. Mark the tray orientation. Define “ship” as one washer wholly inside the pocket. Label each scene by physical inspection before capture.\nDevelop a rule (15 min). Capture four development images, two ship and two review. Include an empty pocket with a washer beside it. Write a rule another team can execute on a still image, such as checking whether both the inner and outer rims are visible within the pocket. Specify what to do with ambiguous images. A human executing this rule is the first baseline.\nRun a blind trial (20 min). Freeze the rule. Have one partner stage and label 12 fresh scenes, three for each combination of lighting (overhead or side) and true action (ship or review). Reposition the tray between shots. Have another partner apply the rule in shuffled order without seeing the labels. Rotate camera operator, rule evaluator, and scene stager after every four scenes. Record image ID, lighting, true action, predicted action, and reason.\nDebrief (15 min). Count how often a review tray shipped and how often a good tray went to review. Report both counts with their respective denominators, overall and by lighting. Pick a failure or borderline image, propose a single physical change, and predict which error it should reduce. Save the original images for Week 2.\n\nHand in for discussion. One page containing the frozen rule, a labeled station diagram, the results table, and a pair of images supporting your proposed change. Explain one limit on generalizing from a single part and a single station."
-  },
-  {
     "objectID": "projects.html",
     "href": "projects.html",
     "title": "Projects",
@@ -131,5 +61,68 @@
     "title": "Projects",
     "section": "Capstone",
     "text": "Capstone\nDemonstrate an end-to-end vision system for inspection or robotics. Prepare a design review in Week 13 and a live demonstration in Week 14. Show what the system can do with held-out samples and support your engineering choices with measurements."
+  },
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "Setup",
+    "section": "",
+    "text": "We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete the first two steps on the laptop you plan to use in class."
+  },
+  {
+    "objectID": "setup.html#set-up-your-laptop",
+    "href": "setup.html#set-up-your-laptop",
+    "title": "Setup",
+    "section": "💻 1. Set up your laptop",
+    "text": "💻 1. Set up your laptop\n\nOpen your CLI\nmacOS\nOpen the built-in Terminal app by searching for it in Spotlight (⌘ + Space) or from Applications → Utilities. If you already use a terminal emulator such as Ghostty or iTerm2, you can use that as well.\nWindows\nOn Windows 11, search for Terminal in the Start menu and open Windows Terminal. Select Windows PowerShell (or PowerShell) from the profile menu. You can also launch Windows PowerShell directly from the Start menu, including on Windows 10. Windows Terminal guide\n\n\nRun the course installer\nOur setup script uses uv to find or install Python 3.13, install the required packages (OpenCV, NumPy, Matplotlib, and Ultralytics), and download our setup checks. The installer asks where to create your course folder. Press Enter to use the suggested industrial-machine-vision folder in your home directory, or enter a different path.\nWith an internet connection, copy and paste the entire code block for your operating system into the CLI.\nmacOS and Linux (Bash or Zsh)\nThe following command runs the installer in Bash. It also works from the default Zsh shell on macOS.\ncurl -fsSL https://changyaochen.github.io/MECE4614/setup.sh | bash\nWindows (PowerShell)\n& ([scriptblock]::Create((irm -UseBasicParsing https://changyaochen.github.io/MECE4614/setup.ps1)))\nThe installer checks that Python and the image-processing libraries work. When you see Setup complete, you are ready to proceed.\nIf the installation is interrupted, run the same command again and select the same folder. Your captured images and other personal files are preserved. The course manages course-check-camera.py and replaces it when you rerun setup, so save any changes to a separate file.\nIf you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for macOS and Linux or Windows.\n\n\nUpdate your course environment\nWhen we announce an update, open your CLI and change to your course folder. With an internet connection, run the command for your operating system.\nmacOS and Linux\nbash update.sh\nWindows (PowerShell)\n& ([scriptblock]::Create((Get-Content -Raw -LiteralPath .\\update.ps1)))\nThe updater refreshes the course-managed files and Python packages. Your own files and captured images stay in your course folder. Save changes to course-managed files under a different name."
+  },
+  {
+    "objectID": "setup.html#capture-your-first-image",
+    "href": "setup.html#capture-your-first-image",
+    "title": "Setup",
+    "section": "📷 2. Capture your first image",
+    "text": "📷 2. Capture your first image\nLet’s check that the Python environment can acquire and save an image. Point your laptop’s webcam at a nearby object, then run the commands below. If you chose a different course folder, use the directory change command printed by the installer. If your operating system asks for permission to access the camera, grant access to the terminal.\nmacOS and Linux\ncd ~/industrial-machine-vision\n.venv/bin/python course-check-camera.py 0 frame.png\nWindows\ncd \"$env:USERPROFILE\\industrial-machine-vision\"\n.\\.venv\\Scripts\\python.exe course-check-camera.py 0 frame.png\nThe program takes two arguments. 0 selects your default webcam, and frame.png specifies the output file. If you have more than one camera, try 1 to select another one.\nOpen frame.png in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison."
+  },
+  {
+    "objectID": "setup.html#connect-to-the-lab-camera",
+    "href": "setup.html#connect-to-the-lab-camera",
+    "title": "Setup",
+    "section": "🔌 3. Connect to the lab camera",
+    "text": "🔌 3. Connect to the lab camera\nDuring the first lab, each team will use a reCamera to acquire images of physical parts.\n\nConnect the camera to your laptop using the USB data cable provided at the station.\nOpen http://192.168.42.1 in your browser to check the connection to the camera.\nRun the same Python capture command you used in Step 2, replacing 0 with the RTSP stream address provided at the station. Enclose the address in quotes and choose a new output filename.\n\nOnce you have acquired a clear image from the reCamera, continue to the Week 1 lab."
+  },
+  {
+    "objectID": "labs/week-01.html",
+    "href": "labs/week-01.html",
+    "title": "Can a camera tell whether a kit is complete?",
+    "section": "",
+    "text": "A packing station ships a tray with a washer in a marked pocket. A missing washer should send the tray to manual review. Your task is to specify what a camera must observe, make a first decision rule, and find a condition under which that rule fails. At your three-person station, use the mounted camera, a laptop, a washer or similar small part, paper, and a movable light. Draw a pocket on the paper and record which object you use.\nBy the end of the session you should be able to draw the path from a physical part to a station action, distinguish inspection from recognition and tracking, and use a held-out trial to qualify a claim about performance.\nBefore starting, follow Setup to save one frame."
+  },
+  {
+    "objectID": "labs/week-01.html#procedure",
+    "href": "labs/week-01.html#procedure",
+    "title": "Can a camera tell whether a kit is complete?",
+    "section": "Procedure",
+    "text": "Procedure\n\nSet up and label (10 min). Fix the camera above the pocket. Open the configured stream on the laptop and save a frame with OpenCV. Mark the tray orientation. Define “ship” as one washer wholly inside the pocket. Label each scene by physical inspection before capture.\nDevelop a rule (15 min). Capture four development images, two ship and two review. Include an empty pocket with a washer beside it. Write a rule another team can execute on a still image, such as checking whether both the inner and outer rims are visible within the pocket. Specify what to do with ambiguous images. A human executing this rule is the first baseline.\nRun a blind trial (20 min). Freeze the rule. Have one partner stage and label 12 fresh scenes, three for each combination of lighting (overhead or side) and true action (ship or review). Reposition the tray between shots. Have another partner apply the rule in shuffled order without seeing the labels. Rotate camera operator, rule evaluator, and scene stager after every four scenes. Record image ID, lighting, true action, predicted action, and reason.\nDebrief (15 min). Count how often a review tray shipped and how often a good tray went to review. Report both counts with their respective denominators, overall and by lighting. Pick a failure or borderline image, propose a single physical change, and predict which error it should reduce. Save the original images for Week 2.\n\nHand in for discussion. One page containing the frozen rule, a labeled station diagram, the results table, and a pair of images supporting your proposed change. Explain one limit on generalizing from a single part and a single station."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Industrial Machine Vision",
+    "section": "",
+    "text": "Instructor Changyao Chen\nCredits 3 points\nStudents build vision systems for industrial inspection and robotics, from choosing a camera and lighting a part to measuring the performance of a detector running on the camera. In teams, students capture their own images on a shared tabletop station, develop OpenCV and YOLO pipelines, and test those pipelines under changing conditions."
+  },
+  {
+    "objectID": "index.html#prerequisites",
+    "href": "index.html#prerequisites",
+    "title": "Industrial Machine Vision",
+    "section": "📚 Prerequisites",
+    "text": "📚 Prerequisites\nBasic Python programming, introductory calculus, and linear algebra. Prior exposure to industrial automation, such as MECE E4613, is recommended."
+  },
+  {
+    "objectID": "index.html#learning-outcomes",
+    "href": "index.html#learning-outcomes",
+    "title": "Industrial Machine Vision",
+    "section": "🎯 Learning outcomes",
+    "text": "🎯 Learning outcomes\nBy the end of the course, you should be able to:\n\nChoose camera placement and illumination for an inspection task and document the conditions under which it works.\nBuild a classical OpenCV pipeline and quantify measurement error against a physical reference.\nTrain and evaluate an object detector, then measure changes in accuracy and latency after deployment to a camera.\nUse vision outputs to make and validate an automation decision, such as counting a crossing or locating a part for a pick."
   }
 ]

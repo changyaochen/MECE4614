@@ -1,4 +1,7 @@
-"""Save one image from a webcam index, video file, or camera stream."""
+"""Course-managed camera check. Setup replaces this file when it runs.
+
+Save one image from a webcam index, video file, or camera stream.
+"""
 
 import argparse
 from pathlib import Path

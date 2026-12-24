@@ -1,3 +1,15 @@
+#TOC ul {
+  list-style: none;
+}
+
+#TOC > ul {
+  padding-left: 0;
+}
+
+#TOC .heading-emoji {
+  display: inline-block;
+}
+
 /* Match the compact MECE 4520 header and let the active theme set its colors. */
 #quarto-header .navbar {
   min-height: 2.8rem;
@@ -8,6 +20,72 @@
 #quarto-header .navbar-brand {
   padding-top: 0;
   padding-bottom: 0;
+}
+
+/* Collapse the navigation when its labels do not fit. */
+#quarto-header .navbar.navbar-compact-layout .navbar-container {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-toggler {
+  order: 1;
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-brand-container {
+  order: 2;
+  margin: 0 0 0 0.45rem !important;
+}
+
+#quarto-header .navbar.navbar-compact-layout .quarto-navbar-tools {
+  order: 3;
+  margin-left: auto;
+}
+
+#quarto-header .navbar.navbar-compact-layout #quarto-search {
+  order: 4;
+  margin-left: 0.45rem;
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-collapse {
+  order: 5;
+  flex-basis: 100%;
+  width: 100%;
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-collapse.show {
+  display: block !important;
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-collapse.show .navbar-nav {
+  align-items: stretch;
+  flex-direction: column !important;
+  margin: 0.35rem 0 0.55rem !important;
+  width: 100%;
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-collapse.show .nav-item,
+#quarto-header .navbar.navbar-compact-layout .navbar-collapse.show .nav-link {
+  width: 100%;
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-collapse.show .nav-link {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+#quarto-header .navbar.navbar-compact-layout .navbar-collapse.show .nav-item:last-child .nav-link {
+  border-bottom: 0;
+}
+
+@media (min-width: 992px) {
+  #quarto-header .navbar.navbar-auto-collapse .navbar-toggler {
+    display: block;
+  }
+
+  #quarto-header .navbar.navbar-auto-collapse .navbar-collapse.collapse:not(.show) {
+    display: none !important;
+  }
 }
 
 #quarto-header .quarto-color-scheme-toggle {

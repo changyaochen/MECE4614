@@ -59,10 +59,7 @@ function Update-CourseFiles {
     param([string]$DownloadsSource, [string]$CourseFolder, [string]$StageFolder)
 
     # Download everything to a temporary directory before updating the project.
-    $files = @('pyproject.toml', 'uv.lock', 'check-setup.py')
-    if (-not (Test-Path -LiteralPath (Join-Path $CourseFolder 'capture-frame.py'))) {
-        $files += 'capture-frame.py'
-    }
+    $files = @('pyproject.toml', 'uv.lock', 'check-setup.py', 'course-check-camera.py', 'update.sh', 'update.ps1')
 
     foreach ($file in $files) {
         Write-Host "  $file"
@@ -82,10 +79,7 @@ function Update-CourseFiles {
         $destination = Join-Path $CourseFolder $file
 
         if (Test-Path -LiteralPath $destination) {
-            if ($file -eq 'capture-frame.py') {
-                continue
-            }
-            # Replace an existing configuration file atomically on the same disk.
+            # Replace an existing course file atomically on the same disk.
             $backup = Join-Path $StageFolder ($file + '.bak')
             [IO.File]::Replace($download, $destination, $backup)
         } else {
@@ -115,6 +109,11 @@ if ([Uri]::TryCreate($DownloadsSource, [UriKind]::Absolute, [ref]$baseUri) -and
 $courseFolder = Join-Path $env:USERPROFILE $COURSE_FOLDER_NAME
 if ($env:IMV_HOME) {
     $courseFolder = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($env:IMV_HOME)
+} elseif ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
+    $selectedFolder = Read-Host "Project directory [$courseFolder]"
+    if ($selectedFolder) {
+        $courseFolder = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($selectedFolder)
+    }
 }
 
 $toolsFolder = Join-Path $courseFolder '.tools'
@@ -140,6 +139,7 @@ try {
 
     Write-SetupStep 2 0x1F4E6 'Downloading course files...'
     Update-CourseFiles $DownloadsSource $courseFolder $stageFolder
+    Remove-Item -LiteralPath $stageFolder -Recurse -Force
 
     Write-SetupStep 3 0x1F40D "Setting up Python $PYTHON_VERSION and the locked packages..."
     $env:UV_PROJECT_ENVIRONMENT = '.venv'
@@ -163,7 +163,7 @@ try {
     Write-Host "`n$([char]::ConvertFromUtf32(0x2705)) Setup complete. To capture an image from your laptop's webcam:"
     $quotedCourseFolder = "'" + $courseFolder.Replace("'", "''") + "'"
     Write-Host "  Set-Location -LiteralPath $quotedCourseFolder"
-    Write-Host '  .\.venv\Scripts\python.exe capture-frame.py 0 frame.png'
+    Write-Host '  .\.venv\Scripts\python.exe course-check-camera.py 0 frame.png'
 } catch {
     Write-Host "$([char]::ConvertFromUtf32(0x274C)) Setup did not complete. Check the error and run the setup command again."
     throw
