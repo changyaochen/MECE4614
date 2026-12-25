@@ -1,4 +1,64 @@
-/site/.quarto/
-/site/_site/
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Editors, IDEs, and temporary files
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+*.tmp
+*.bak
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Jupyter / Quarto
+*.quarto_ipynb
+.quarto/
+_site/
+site_libs/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local course reference material
 /textbooks/fpcv/
-/textbooks/.DS_Store
