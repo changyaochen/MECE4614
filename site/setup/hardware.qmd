@@ -1,0 +1,43 @@
+---
+title: Hardware setup
+---
+
+Work with your team at the lab station. On the laptop you’ll use for image capture, complete [Software setup](software.qmd) and open your course folder in the terminal.
+
+## [🔧]{.heading-emoji} Mount the camera
+
+1. Lay the matte inspection surface flat on the bench. Place the tray or marked pocket on it and note which edge faces you.
+2. Secure the clamp to the bench and point the reCamera straight down over the pocket. Tighten the arm and leave enough slack in the cable to keep it from pulling on the camera.
+3. Place a washer in the pocket. Aim the lamp at the tray and check that the camera and arm cast no shadow across the pocket.
+
+## [🔌]{.heading-emoji} Connect the reCamera {#connect-to-the-lab-camera}
+
+Connect the reCamera to your laptop with the USB data cable provided at the station. The cable supplies power and carries video over a local network connection.
+
+Once the camera starts up, open [http://192.168.42.1](http://192.168.42.1) in your browser. If the camera page doesn’t open, check both ends of the cable and try another USB data cable. [Seeed’s reCamera connection guide](https://wiki.seeedstudio.com/recamera_getting_started/#method-1-usb-cable)
+
+## [🖼️]{.heading-emoji} Save a test image
+
+From your course folder, run the command for your operating system. Replace `RTSP_ADDRESS` with the video stream address provided at your station and keep the quotation marks.
+
+**macOS and Linux**
+
+```bash
+.venv/bin/python course-check-camera.py "RTSP_ADDRESS" station-check.png
+```
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe course-check-camera.py "RTSP_ADDRESS" station-check.png
+```
+
+Open `station-check.png` and check the image at full size.
+
+- **Framing** — Can you see the whole pocket and enough space around it to spot a washer beside it? Adjust the camera height or position if needed.
+- **Focus** — Can you distinguish the washer’s inner and outer edges? Check that the camera is steady and the part is in focus.
+- **Lighting** — Does glare hide an edge? Move the lamp to one side or use the diffuser and capture another image.
+
+Once the image is clear, keep the camera fixed. For each lamp position, record where the light is coming from and save an image of the empty pocket under that lighting. Use a new filename for each image so you can compare them later.
+
+Continue to the [Week 1 lab](../labs/week-01.qmd).
