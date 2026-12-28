@@ -14,7 +14,7 @@ website:
   title: "MECE E4900E"
   search: true
   navbar:
-    title: "🔍"
+    title: "🔬"
     left:
       - text: Home
         href: index.qmd
