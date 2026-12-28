@@ -14,14 +14,12 @@ website:
   title: "MECE E4900E"
   search: true
   navbar:
-    title: "📷"
+    title: "🔬"
     left:
       - text: Home
         href: index.qmd
       - text: Setup
         href: setup.qmd
-      - text: Lab 1
-      - text: Lab 2
   page-footer:
     left: "MECE E4900E · Industrial Machine Vision"
     right: "Spring 2027"

@@ -6,7 +6,7 @@ title: Labs
 
 [Week 1 · Can a camera tell whether a kit is complete?](week-01.qmd)
 
-Use the camera to test an inspection rule under two lighting conditions. Start with [Setup](../setup.qmd) and save a frame before collecting your samples.
+Use the camera to test an inspection rule under two lighting conditions. Follow [Hardware setup](../setup/hardware.qmd) to save a test image before collecting your samples.
 
 ## Foundational labs
 

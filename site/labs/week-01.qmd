@@ -7,7 +7,7 @@ A packing station ships a tray with a washer in a marked pocket. A missing washe
 
 By the end of the session you should be able to draw the path from a physical part to a station action, distinguish inspection from recognition and tracking, and use a held-out trial to qualify a claim about performance.
 
-Before starting, follow [Setup](../setup.qmd) to save one frame.
+Before starting, follow [Hardware setup](../setup/hardware.qmd) to save a test image of the pocket and washer.
 
 ## Procedure
 
