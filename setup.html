@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -83,9 +48,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a1715a4ab09672b4e736e201e7bdf65c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e8d2ee02727ff4602eaebcfa3a38a38a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-a1715a4ab09672b4e736e201e7bdf65c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dc1553d1d2912c45f2fc08c7416e409a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9bdb9ec146a64203fe96d726589e9626.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dc1553d1d2912c45f2fc08c7416e409a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -307,7 +272,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">📷</span>
+    <span class="navbar-title">🔬</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -323,16 +288,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link active" href="./setup.html" aria-current="page"> 
 <span class="menu-text">Setup</span></a>
   </li>  
-  <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">Lab 1</span>
-    </span>
-  </li>  
-  <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">Lab 2</span>
-    </span>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -346,8 +301,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -370,69 +324,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header>
 
-<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#set-up-your-laptop" id="toc-set-up-your-laptop"><span class="heading-emoji">💻</span> 1. Set up your laptop</a></li>
-  <li><a href="#capture-your-first-image" id="toc-capture-your-first-image"><span class="heading-emoji">📷</span> 2. Capture your first image</a></li>
-  <li><a href="#connect-to-the-lab-camera" id="toc-connect-to-the-lab-camera"><span class="heading-emoji">🔌</span> 3. Connect to the lab camera</a></li>
-  </ul>
-</nav>
-<p>We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete the first two steps on the laptop you plan to use in class.</p>
-<section id="set-up-your-laptop" class="level2">
-<h2 class="anchored" data-anchor-id="set-up-your-laptop"><span class="heading-emoji">💻</span> 1. Set up your laptop</h2>
-<section id="open-your-cli" class="level3">
-<h3 class="anchored" data-anchor-id="open-your-cli">Open your CLI</h3>
-<p><strong>macOS</strong></p>
-<p>Open the built-in Terminal app by searching for it in Spotlight (<kbd>⌘</kbd> + <kbd>Space</kbd>) or from <strong>Applications → Utilities</strong>. If you already use a terminal emulator such as Ghostty or iTerm2, you can use that as well.</p>
-<p><strong>Windows</strong></p>
-<p>On Windows 11, search for <strong>Terminal</strong> in the Start menu and open Windows Terminal. Select <strong>Windows PowerShell</strong> (or <strong>PowerShell</strong>) from the profile menu. You can also launch Windows PowerShell directly from the Start menu, including on Windows 10. <a href="https://learn.microsoft.com/en-us/windows/terminal/get-started">Windows Terminal guide</a></p>
+
+<section id="software-setup" class="level2">
+<h2 class="anchored" data-anchor-id="software-setup"><span class="heading-emoji">💻</span> <a href="./setup/software.html">Software setup</a></h2>
+<p><strong>Before the first lab</strong>, install the course software on the laptop you’ll bring to class. Use your webcam to check that Python can capture and save an image.</p>
 </section>
-<section id="run-the-course-installer" class="level3">
-<h3 class="anchored" data-anchor-id="run-the-course-installer">Run the course installer</h3>
-<p>Our setup script uses <a href="https://docs.astral.sh/uv/">uv</a> to find or install Python 3.13, install the required packages (OpenCV, NumPy, Matplotlib, and Ultralytics), and download our setup checks. The installer asks where to create your course folder. Press Enter to use the suggested <code>industrial-machine-vision</code> folder in your home directory, or enter a different path.</p>
-<p>With an internet connection, copy and paste the entire code block for your operating system into the CLI.</p>
-<p><strong>macOS and Linux (Bash or Zsh)</strong></p>
-<p>The following command runs the installer in Bash. It also works from the default Zsh shell on macOS.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://changyaochen.github.io/MECE4614/setup.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Windows (PowerShell)</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">([</span>scriptblock<span class="op">]::</span>Create<span class="op">((</span><span class="fu">irm</span> <span class="op">-</span>UseBasicParsing https<span class="op">://</span>changyaochen<span class="op">.</span><span class="fu">github</span><span class="op">.</span><span class="fu">io</span><span class="op">/</span>MECE4614<span class="op">/</span>setup<span class="op">.</span><span class="fu">ps1</span><span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The installer checks that Python and the image-processing libraries work. When you see <code>Setup complete</code>, you are ready to proceed.</p>
-<p>If the installation is interrupted, run the same command again and select the same folder. Your captured images and other personal files are preserved. The course manages <code>course-check-camera.py</code> and replaces it when you rerun setup, so save any changes to a separate file.</p>
-<p>If you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for <a href="setup.sh">macOS and Linux</a> or <a href="setup.ps1">Windows</a>.</p>
-</section>
-<section id="update-your-course-environment" class="level3">
-<h3 class="anchored" data-anchor-id="update-your-course-environment">Update your course environment</h3>
-<p>When we announce an update, open your CLI and change to your course folder. With an internet connection, run the command for your operating system.</p>
-<p><strong>macOS and Linux</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> update.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Windows (PowerShell)</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">([</span>scriptblock<span class="op">]::</span>Create<span class="op">((</span><span class="fu">Get-Content</span> <span class="op">-</span>Raw <span class="op">-</span>LiteralPath <span class="op">.</span>\update<span class="op">.</span><span class="fu">ps1</span><span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The updater refreshes the course-managed files and Python packages. Your own files and captured images stay in your course folder. Save changes to course-managed files under a different name.</p>
-</section>
-</section>
-<section id="capture-your-first-image" class="level2">
-<h2 class="anchored" data-anchor-id="capture-your-first-image"><span class="heading-emoji">📷</span> 2. Capture your first image</h2>
-<p>Let’s check that the Python environment can acquire and save an image. Point your laptop’s webcam at a nearby object, then run the commands below. If you chose a different course folder, use the directory change command printed by the installer. If your operating system asks for permission to access the camera, grant access to the terminal.</p>
-<p><strong>macOS and Linux</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/industrial-machine-vision</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> course-check-camera.py 0 frame.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Windows</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\industrial-machine-vision"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> course-check-camera<span class="op">.</span><span class="fu">py</span> <span class="dv">0</span> frame<span class="op">.</span><span class="fu">png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The program takes two arguments. <code>0</code> selects your default webcam, and <code>frame.png</code> specifies the output file. If you have more than one camera, try <code>1</code> to select another one.</p>
-<p>Open <code>frame.png</code> in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison.</p>
-</section>
-<section id="connect-to-the-lab-camera" class="level2">
-<h2 class="anchored" data-anchor-id="connect-to-the-lab-camera"><span class="heading-emoji">🔌</span> 3. Connect to the lab camera</h2>
-<p>During the first lab, each team will use a reCamera to acquire images of physical parts.</p>
-<ol type="1">
-<li>Connect the camera to your laptop using the USB data cable provided at the station.</li>
-<li>Open <a href="http://192.168.42.1">http://192.168.42.1</a> in your browser to check the connection to the camera.</li>
-<li>Run the same Python capture command you used in Step 2, replacing <code>0</code> with the RTSP stream address provided at the station. Enclose the address in quotes and choose a new output filename.</li>
-</ol>
-<p>Once you have acquired a clear image from the reCamera, continue to the <a href="./labs/week-01.html">Week 1 lab</a>.</p>
+<section id="hardware-setup" class="level2">
+<h2 class="anchored" data-anchor-id="hardware-setup"><span class="heading-emoji">🛠️</span> <a href="./setup/hardware.html">Hardware setup</a></h2>
+<p><strong>At the lab station</strong>, mount the reCamera, position the light, and connect the camera to your laptop. Save a test image and check that you can see the entire inspection area clearly.</p>
 
 
 </section>
