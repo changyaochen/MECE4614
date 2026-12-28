@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           export IMV_HOME="$RUNNER_TEMP/student setup"
-          curl -fsSL "$SITE_URL/setup.sh" | bash -s -- "$SITE_URL/downloads"
+          curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors "$SITE_URL/setup.sh" | bash -s -- "$SITE_URL/downloads"
           sample="$IMV_HOME/course-washers.png"
           cp "$sample" "$IMV_HOME/station-check.png"
           printf 'damaged image\n' > "$sample"
@@ -47,8 +47,18 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: |
+          function Get-WithRetry([string]$Uri) {
+              for ($attempt = 1; $attempt -le 5; $attempt++) {
+                  try {
+                      return Invoke-RestMethod -UseBasicParsing -Uri $Uri
+                  } catch {
+                      if ($attempt -eq 5) { throw }
+                      Start-Sleep -Seconds (2 * $attempt)
+                  }
+              }
+          }
           $env:IMV_HOME = Join-Path $env:RUNNER_TEMP 'student setup'
-          $installer = [scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$env:SITE_URL/setup.ps1"))
+          $installer = [scriptblock]::Create((Get-WithRetry "$env:SITE_URL/setup.ps1"))
           & $installer "$env:SITE_URL/downloads"
           $sample = Join-Path $env:IMV_HOME 'course-washers.png'
           $studentImage = Join-Path $env:IMV_HOME 'station-check.png'
