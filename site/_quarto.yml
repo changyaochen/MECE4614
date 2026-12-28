@@ -2,6 +2,7 @@ project:
   type: website
   resources:
     - downloads/course-check-camera.py
+    - downloads/course-washers.png
     - downloads/check-setup.py
     - downloads/pyproject.toml
     - downloads/uv.lock
@@ -12,6 +13,7 @@ project:
 
 website:
   title: "MECE E4900E"
+  favicon: assets/microscope.png
   search: true
   navbar:
     title: "🔬"

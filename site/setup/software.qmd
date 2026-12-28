@@ -2,7 +2,7 @@
 title: Software setup
 ---
 
-We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete both steps on the laptop you plan to use in class.
+Before the first class, install the course software on the laptop you’ll bring to the lab. You'll use a command-line interface (CLI) to set up your environment and run Python programs. The installer includes a sample image, so you can complete setup without a camera.
 
 ## [💻]{.heading-emoji} 1. Set up your laptop {#set-up-your-laptop}
 
@@ -18,7 +18,7 @@ On Windows 11, search for **Terminal** in the Start menu and open Windows Termin
 
 ### Run the course installer
 
-Our setup script uses [uv](https://docs.astral.sh/uv/) to find or install Python 3.13, install the required packages (OpenCV, NumPy, Matplotlib, and Ultralytics), and download our setup checks. The installer asks where to create your course folder. Press Enter to use the suggested `industrial-machine-vision` folder in your home directory, or enter a different path.
+Our setup script uses [uv](https://docs.astral.sh/uv/) to find or install Python 3.13 and install the required packages (OpenCV, NumPy, Matplotlib, and Ultralytics). The installer asks where to create your course folder. Press Enter to use the suggested `industrial-machine-vision` folder in your home directory, or enter a different path.
 
 With an internet connection, copy and paste the entire code block for your operating system into the CLI.
 
@@ -36,13 +36,21 @@ curl -fsSL https://changyaochen.github.io/MECE4614/setup.sh | bash
 & ([scriptblock]::Create((irm -UseBasicParsing https://changyaochen.github.io/MECE4614/setup.ps1)))
 ```
 
-The installer checks that Python and the image-processing libraries work. When you see `Setup complete`, you are ready to proceed.
+## [🔍]{.heading-emoji} 2. Check the result {#check-the-result}
 
-If the installation is interrupted, run the same command again and select the same folder. Your captured images and other personal files are preserved. The course manages `course-check-camera.py` and replaces it when you rerun setup, so save any changes to a separate file.
+The installer automatically runs `check-setup.py`. It imports the course libraries and uses OpenCV to read a [sample image of three washers](../downloads/course-washers.png). It checks the image dimensions and verifies that every pixel is black or white. Look for this line in your terminal, followed by `Setup complete` at the end.
+
+```text
+Read course-washers.png (640 x 360 pixels).
+```
+
+That's all you need to do before class. At the lab station, follow [Hardware setup](hardware.qmd) to capture your first live image from the reCamera.
+
+If the installation is interrupted, run the same command again and select the same folder. Setup refreshes the supplied scripts and sample image. Save any changes under different filenames so you can keep your work.
 
 If you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for [macOS and Linux](../setup.sh) or [Windows](../setup.ps1).
 
-### Update your course environment
+## [🔄]{.heading-emoji} Update your course environment {#update-your-course-environment}
 
 When we announce an update, open your CLI and change to your course folder. With an internet connection, run the command for your operating system.
 
@@ -58,28 +66,8 @@ bash update.sh
 & ([scriptblock]::Create((Get-Content -Raw -LiteralPath .\update.ps1)))
 ```
 
-The updater refreshes the course-managed files and Python packages. Your own files and captured images stay in your course folder. Save changes to course-managed files under a different name.
+The updater refreshes the supplied files and Python packages, then repeats the sample image check. Your own files and captured images stay in your course folder.
 
-## [📸]{.heading-emoji} 2. Capture your first image {#capture-your-first-image}
+---
 
-Let's check that the Python environment can acquire and save an image. Point your laptop's webcam at a nearby object, then run the commands below. If you chose a different course folder, use the directory change command printed by the installer. If your operating system asks for permission to access the camera, grant access to the terminal.
-
-**macOS and Linux**
-
-```bash
-cd ~/industrial-machine-vision
-.venv/bin/python course-check-camera.py 0 frame.png
-```
-
-**Windows**
-
-```powershell
-cd "$env:USERPROFILE\industrial-machine-vision"
-.\.venv\Scripts\python.exe course-check-camera.py 0 frame.png
-```
-
-The program takes two arguments. `0` selects your default webcam, and `frame.png` specifies the output file. If you have more than one camera, try `1` to select another one.
-
-Open `frame.png` in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison.
-
-At the lab station, continue with [Hardware setup](hardware.qmd) to capture an image from the reCamera.
+[← Return to Setup](../setup.qmd){rel="up"}

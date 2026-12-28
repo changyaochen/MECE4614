@@ -29,10 +29,14 @@ jobs:
         run: |
           export IMV_HOME="$RUNNER_TEMP/student setup"
           curl -fsSL "$SITE_URL/setup.sh" | bash -s -- "$SITE_URL/downloads"
+          sample="$IMV_HOME/course-washers.png"
+          cp "$sample" "$IMV_HOME/station-check.png"
+          printf 'damaged image\n' > "$sample"
           printf 'student work\n' > "$IMV_HOME/capture-frame.py"
           printf '\n# stale version\n' >> "$IMV_HOME/course-check-camera.py"
           printf '\n# stale version\n' >> "$IMV_HOME/update.sh"
           IMV_SITE_URL="$SITE_URL" bash "$IMV_HOME/update.sh"
+          cmp "$sample" "$IMV_HOME/station-check.png"
           grep -q '^student work$' "$IMV_HOME/capture-frame.py"
           if grep -q '^# stale version$' "$IMV_HOME/course-check-camera.py" "$IMV_HOME/update.sh"; then
             echo 'The course update did not refresh a managed file.' >&2
@@ -46,6 +50,10 @@ jobs:
           $env:IMV_HOME = Join-Path $env:RUNNER_TEMP 'student setup'
           $installer = [scriptblock]::Create((Invoke-RestMethod -UseBasicParsing -Uri "$env:SITE_URL/setup.ps1"))
           & $installer "$env:SITE_URL/downloads"
+          $sample = Join-Path $env:IMV_HOME 'course-washers.png'
+          $studentImage = Join-Path $env:IMV_HOME 'station-check.png'
+          Copy-Item -LiteralPath $sample -Destination $studentImage
+          Set-Content -LiteralPath $sample -Value 'damaged image'
           $capture = Join-Path $env:IMV_HOME 'capture-frame.py'
           $cameraCheck = Join-Path $env:IMV_HOME 'course-check-camera.py'
           $updater = Join-Path $env:IMV_HOME 'update.ps1'
@@ -58,6 +66,9 @@ jobs:
               & ([scriptblock]::Create((Get-Content -Raw -LiteralPath .\update.ps1)))
           } finally {
               Pop-Location
+          }
+          if ((Get-FileHash -LiteralPath $sample).Hash -ne (Get-FileHash -LiteralPath $studentImage).Hash) {
+              throw 'The update did not restore the sample image or changed the student image.'
           }
           if (-not (Select-String -LiteralPath $capture -Pattern '^student work$' -Quiet)) {
               throw 'Rerunning setup replaced the existing student file.'

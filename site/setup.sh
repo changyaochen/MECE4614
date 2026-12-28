@@ -55,7 +55,7 @@ download_course_files() {
     local course_folder=$2
     local stage_folder=$3
     local file
-    local -a files=(pyproject.toml uv.lock check-setup.py course-check-camera.py update.sh update.ps1)
+    local -a files=(pyproject.toml uv.lock check-setup.py course-washers.png course-check-camera.py update.sh update.ps1)
 
     # Fetch all files before replacing the environment configuration.
     for file in "${files[@]}"; do
@@ -146,12 +146,11 @@ main() (
     UV_PROJECT_ENVIRONMENT=.venv "$tools_folder/uv" sync \
         --locked --managed-python --no-build --python "$PYTHON_VERSION"
 
-    echo '🔎 [4/4] Checking the Python environment...'
+    echo '🔎 [4/4] Checking Python and reading the sample image...'
     .venv/bin/python check-setup.py
 
-    printf "\n✅ Setup complete. To capture an image from your laptop's webcam:\n"
+    printf "\n✅ Setup complete. To open your course folder in the terminal, run:\n"
     printf '  cd %q\n' "$course_folder"
-    echo '  .venv/bin/python course-check-camera.py 0 frame.png'
 )
 
 main "$@"

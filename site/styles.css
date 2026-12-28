@@ -10,6 +10,43 @@
   display: inline-block;
 }
 
+/* Keep each week's lecture and activity together on narrow screens. */
+@media screen and (max-width: 36rem) {
+  .weekly-plan thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .weekly-plan tbody tr {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: 0.35rem 0.75rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--bs-table-border-color);
+  }
+
+  .weekly-plan tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .weekly-plan tbody td:first-child {
+    grid-row: span 2;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .weekly-plan tbody td:first-child::before {
+    content: "Week";
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+}
+
 /* Match the compact MECE 4520 header and let the active theme set its colors. */
 #quarto-header .navbar {
   min-height: 2.8rem;

@@ -1,6 +1,6 @@
 """Course-managed camera check. Setup replaces this file when it runs.
 
-Save one image from a webcam index, video file, or camera stream.
+Save one image from the lab camera stream or a video file.
 """
 
 import argparse
@@ -11,15 +11,14 @@ import cv2
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", help="Webcam index, video file, or stream address")
+    parser.add_argument("source", help="Camera stream address or video file")
     parser.add_argument("output", type=Path, help="Path for the output PNG")
     args = parser.parse_args()
 
     if args.output.suffix.lower() != ".png":
         parser.error("the output filename must end in .png")
 
-    source = int(args.source) if args.source.isdecimal() else args.source
-    capture = cv2.VideoCapture(source)
+    capture = cv2.VideoCapture(args.source)
     try:
         if not capture.isOpened():
             parser.exit(1, "Could not open the camera or video source.\n")

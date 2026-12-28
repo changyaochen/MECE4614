@@ -5,7 +5,7 @@ toc: false
 
 ## [💻]{.heading-emoji} [Software setup](setup/software.qmd) {#software-setup}
 
-**Before the first lab**, install the course software on the laptop you’ll bring to class. Use your webcam to check that Python can capture and save an image.
+**Before the first class**, install the course software on the laptop you’ll bring to class. The installer checks that OpenCV can read a sample image. You won't need a camera for this step.
 
 ## [🛠️]{.heading-emoji} [Hardware setup](setup/hardware.qmd) {#hardware-setup}
 

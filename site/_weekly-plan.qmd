@@ -1,0 +1,18 @@
+::: {.weekly-plan}
+| Week | Lecture | Lab session |
+|:---:|:---|:---|
+| 1 | **Camera setup.** Field of view, resolution, focus, exposure, and lighting. | [Set up the reCamera](setup/hardware.qmd) and [inspect a tray](labs/week-01.qmd) under two lights. This is an ungraded practice session. |
+| 2 | **Images as data.** Pixels, histograms, smoothing, and thresholding. | **Lab 1.** Build an OpenCV pipeline to separate washers from the background and count them. |
+| 3 | **Segmentation.** Morphology, connected components, false accepts, and false rejects. | **Lab 1 test.** Count washers inside a marked area under changing light. Ship the tray only if exactly one is inside. |
+| 4 | **Finding edges.** Gradients, contours, circle fitting, and repeatability. | **Lab 2.** Measure the same washer in pixels several times. Compare two ways of locating the outer rim. |
+| 5 | **Camera calibration.** Perspective, lens distortion, and planar homography. | **Lab 2.** Calibrate with a checkerboard. Convert pixels to millimeters and check measurements against a caliper. |
+| 6 | **Measurement uncertainty.** Bias, parallax, and manufacturing tolerances. | **Lab 2 test.** Inspect unfamiliar parts at different positions. Decide which meet the size specification. |
+| 7 | **Midterm.** Analyze a failed inspection. Discuss when to change the lighting, geometry, or algorithm. | **Individual practical.** Verify calibration, measure a part, and justify your decision. Then combine the presence and size checks with your team. |
+| 8 | **Learning from images.** Convolutional networks, object detection, and dataset design. | **Lab 3.** Label washers and hex nuts. Split images by capture session into training, validation, and test sets. |
+| 9 | **Training YOLO.** Transfer learning, overlapping detections, precision, and recall. | **Lab 3.** Fine-tune a detector on your laptop, choose a confidence threshold, and compare results with Lab 1. |
+| 10 | **Edge computing.** Model export, quantization, and end-to-end latency. | **Lab 3 test.** Run the detector on the reCamera. Check whether each kit has one washer and one nut. Compare accuracy and latency with laptop inference. |
+| 11 | **Tracking.** Frame rate, motion blur, object identity, and line crossings. | **Lab 4.** Track moving parts and count each forward crossing once, even when a part pauses or reverses. |
+| 12 | **Vision-guided manipulation.** Coordinate frames, pick points, and motion during processing. | **Lab 4.** Locate a part on the work surface. Measure position error and investigate what happens when you raise the part. |
+| 13 | **System integration.** Operating limits, reliability, and recovery from errors. | **Lab 4.** Connect detection, tracking, and localization. Test a fix for missed or duplicate events and measure the added delay. |
+| 14 | **Commissioning.** How to communicate performance, limitations, and recovery procedures. | **Lab 4 final test and oral defense.** Demonstrate counting and localization on fresh trials. Each teammate explains a result. |
+:::
