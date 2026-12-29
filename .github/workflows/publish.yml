@@ -23,6 +23,11 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      - name: Stamp last updated date
+        run: |
+          date_str=$(TZ=America/New_York date +"%B %-d, %Y")
+          sed -i -E "s/Last updated at [^\"]+/Last updated at ${date_str}/" site/_quarto.yml
+
       - name: Render and publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:
