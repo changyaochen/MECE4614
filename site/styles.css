@@ -142,3 +142,13 @@
 #quarto-header .quarto-color-scheme-toggle.alternate::after {
   content: "Light mode";
 }
+
+.nav-footer-right p {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .nav-footer-right p {
+    white-space: normal;
+  }
+}
