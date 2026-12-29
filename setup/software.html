@@ -71,6 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../assets/microscope.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -365,10 +366,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#set-up-your-laptop" id="toc-set-up-your-laptop"><span class="heading-emoji">💻</span> 1. Set up your laptop</a></li>
-  <li><a href="#capture-your-first-image" id="toc-capture-your-first-image"><span class="heading-emoji">📸</span> 2. Capture your first image</a></li>
+  <li><a href="#check-the-result" id="toc-check-the-result"><span class="heading-emoji">🔍</span> 2. Check the result</a></li>
+  <li><a href="#update-your-course-environment" id="toc-update-your-course-environment"><span class="heading-emoji">🔄</span> Update your course environment</a></li>
   </ul>
 </nav>
-<p>We will use Python throughout the course to acquire images, develop image-processing algorithms, and analyze results. You are required to use a command-line interface (CLI) to set up your environment, manage packages, and run Python programs. Before the first lab, complete both steps on the laptop you plan to use in class.</p>
+<p>Before the first class, install the course software on the laptop you’ll bring to the lab. You’ll use a command-line interface (CLI) to set up your environment and run Python programs. The installer includes a sample image, so you can complete setup without a camera.</p>
 <section id="set-up-your-laptop" class="level2">
 <h2 class="anchored" data-anchor-id="set-up-your-laptop"><span class="heading-emoji">💻</span> 1. Set up your laptop</h2>
 <section id="open-your-cli" class="level3">
@@ -380,39 +382,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="run-the-course-installer" class="level3">
 <h3 class="anchored" data-anchor-id="run-the-course-installer">Run the course installer</h3>
-<p>Our setup script uses <a href="https://docs.astral.sh/uv/">uv</a> to find or install Python 3.13, install the required packages (OpenCV, NumPy, Matplotlib, and Ultralytics), and download our setup checks. The installer asks where to create your course folder. Press Enter to use the suggested <code>industrial-machine-vision</code> folder in your home directory, or enter a different path.</p>
+<p>Our setup script uses <a href="https://docs.astral.sh/uv/">uv</a> to find or install Python 3.13 and install the required packages (OpenCV, NumPy, Matplotlib, and Ultralytics). The installer asks where to create your course folder. Press Enter to use the suggested <code>industrial-machine-vision</code> folder in your home directory, or enter a different path.</p>
 <p>With an internet connection, copy and paste the entire code block for your operating system into the CLI.</p>
 <p><strong>macOS and Linux (Bash or Zsh)</strong></p>
 <p>The following command runs the installer in Bash. It also works from the default Zsh shell on macOS.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://changyaochen.github.io/MECE4614/setup.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Windows (PowerShell)</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">([</span>scriptblock<span class="op">]::</span>Create<span class="op">((</span><span class="fu">irm</span> <span class="op">-</span>UseBasicParsing https<span class="op">://</span>changyaochen<span class="op">.</span><span class="fu">github</span><span class="op">.</span><span class="fu">io</span><span class="op">/</span>MECE4614<span class="op">/</span>setup<span class="op">.</span><span class="fu">ps1</span><span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The installer checks that Python and the image-processing libraries work. When you see <code>Setup complete</code>, you are ready to proceed.</p>
-<p>If the installation is interrupted, run the same command again and select the same folder. Your captured images and other personal files are preserved. The course manages <code>course-check-camera.py</code> and replaces it when you rerun setup, so save any changes to a separate file.</p>
+</section>
+</section>
+<section id="check-the-result" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-result"><span class="heading-emoji">🔍</span> 2. Check the result</h2>
+<p>The installer automatically runs <code>check-setup.py</code>. It imports the course libraries and uses OpenCV to read a <a href="../downloads/course-washers.png">sample image of three washers</a>. It checks the image dimensions and verifies that every pixel is black or white. Look for this line in your terminal, followed by <code>Setup complete</code> at the end.</p>
+<pre class="text"><code>Read course-washers.png (640 x 360 pixels).</code></pre>
+<p>That’s all you need to do before class. At the lab station, follow <a href="../setup/hardware.html">Hardware setup</a> to capture your first live image from the reCamera.</p>
+<p>If the installation is interrupted, run the same command again and select the same folder. Setup refreshes the supplied scripts and sample image. Save any changes under different filenames so you can keep your work.</p>
 <p>If you run into an error, save the terminal output so we can help you troubleshoot. You can also download the installer source for <a href="../setup.sh">macOS and Linux</a> or <a href="../setup.ps1">Windows</a>.</p>
 </section>
-<section id="update-your-course-environment" class="level3">
-<h3 class="anchored" data-anchor-id="update-your-course-environment">Update your course environment</h3>
+<section id="update-your-course-environment" class="level2">
+<h2 class="anchored" data-anchor-id="update-your-course-environment"><span class="heading-emoji">🔄</span> Update your course environment</h2>
 <p>When we announce an update, open your CLI and change to your course folder. With an internet connection, run the command for your operating system.</p>
 <p><strong>macOS and Linux</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> update.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> update.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Windows (PowerShell)</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">([</span>scriptblock<span class="op">]::</span>Create<span class="op">((</span><span class="fu">Get-Content</span> <span class="op">-</span>Raw <span class="op">-</span>LiteralPath <span class="op">.</span>\update<span class="op">.</span><span class="fu">ps1</span><span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The updater refreshes the course-managed files and Python packages. Your own files and captured images stay in your course folder. Save changes to course-managed files under a different name.</p>
-</section>
-</section>
-<section id="capture-your-first-image" class="level2">
-<h2 class="anchored" data-anchor-id="capture-your-first-image"><span class="heading-emoji">📸</span> 2. Capture your first image</h2>
-<p>Let’s check that the Python environment can acquire and save an image. Point your laptop’s webcam at a nearby object, then run the commands below. If you chose a different course folder, use the directory change command printed by the installer. If your operating system asks for permission to access the camera, grant access to the terminal.</p>
-<p><strong>macOS and Linux</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/industrial-machine-vision</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> course-check-camera.py 0 frame.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Windows</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\industrial-machine-vision"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> course-check-camera<span class="op">.</span><span class="fu">py</span> <span class="dv">0</span> frame<span class="op">.</span><span class="fu">png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The program takes two arguments. <code>0</code> selects your default webcam, and <code>frame.png</code> specifies the output file. If you have more than one camera, try <code>1</code> to select another one.</p>
-<p>Open <code>frame.png</code> in your course folder and inspect the image. Capture a second image with the light coming from a different direction. Choose a different output filename to keep both images for comparison.</p>
-<p>At the lab station, continue with <a href="../setup/hardware.html">Hardware setup</a> to capture an image from the reCamera.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="op">([</span>scriptblock<span class="op">]::</span>Create<span class="op">((</span><span class="fu">Get-Content</span> <span class="op">-</span>Raw <span class="op">-</span>LiteralPath <span class="op">.</span>\update<span class="op">.</span><span class="fu">ps1</span><span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The updater refreshes the supplied files and Python packages, then repeats the sample image check. Your own files and captured images stay in your course folder.</p>
+<hr>
+<p><a href="../setup.html" rel="up">← Return to Setup</a></p>
 
 
 </section>

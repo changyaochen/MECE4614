@@ -59,7 +59,7 @@ function Update-CourseFiles {
     param([string]$DownloadsSource, [string]$CourseFolder, [string]$StageFolder)
 
     # Download everything to a temporary directory before updating the project.
-    $files = @('pyproject.toml', 'uv.lock', 'check-setup.py', 'course-check-camera.py', 'update.sh', 'update.ps1')
+    $files = @('pyproject.toml', 'uv.lock', 'check-setup.py', 'course-washers.png', 'course-check-camera.py', 'update.sh', 'update.ps1')
 
     foreach ($file in $files) {
         Write-Host "  $file"
@@ -151,7 +151,7 @@ try {
             throw "uv could not set up the course environment (exit code $LASTEXITCODE)."
         }
 
-        Write-SetupStep 4 0x1F50E 'Checking the Python environment...'
+        Write-SetupStep 4 0x1F50E 'Checking Python and reading the sample image...'
         & $python check-setup.py
         if ($LASTEXITCODE -ne 0) {
             throw "The installation check failed (exit code $LASTEXITCODE)."
@@ -160,10 +160,9 @@ try {
         Pop-Location
     }
 
-    Write-Host "`n$([char]::ConvertFromUtf32(0x2705)) Setup complete. To capture an image from your laptop's webcam:"
+    Write-Host "`n$([char]::ConvertFromUtf32(0x2705)) Setup complete. To open your course folder in the terminal, run:"
     $quotedCourseFolder = "'" + $courseFolder.Replace("'", "''") + "'"
     Write-Host "  Set-Location -LiteralPath $quotedCourseFolder"
-    Write-Host '  .\.venv\Scripts\python.exe course-check-camera.py 0 frame.png'
 } catch {
     Write-Host "$([char]::ConvertFromUtf32(0x274C)) Setup did not complete. Check the error and run the setup command again."
     throw

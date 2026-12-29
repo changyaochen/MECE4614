@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./assets/microscope.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -332,6 +333,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#prerequisites" id="toc-prerequisites"><span class="heading-emoji">📚</span> Prerequisites</a></li>
   <li><a href="#learning-outcomes" id="toc-learning-outcomes"><span class="heading-emoji">🎯</span> Learning outcomes</a></li>
+  <li><a href="#syllabus" id="toc-syllabus"><span class="heading-emoji">🗓️</span> Syllabus</a></li>
+  <li><a href="#grading" id="toc-grading"><span class="heading-emoji">📊</span> Grading</a></li>
   </ul>
 </nav>
 <ul>
@@ -352,6 +355,138 @@ ul.task-list li input[type="checkbox"] {
 <li>Train and evaluate an object detector, then measure changes in accuracy and latency after deployment to a camera.</li>
 <li>Use vision outputs to make and validate an automation decision, such as counting a crossing or locating a part for a pick.</li>
 </ul>
+</section>
+<section id="syllabus" class="level2">
+<h2 class="anchored" data-anchor-id="syllabus"><span class="heading-emoji">🗓️</span> Syllabus</h2>
+<p>We meet once a week for 14 weeks. Each class begins with a lecture followed by a hands-on lab session.</p>
+<p>Before the first class, complete <a href="./setup/software.html">software setup</a> on your laptop. The installer uses a sample image to check that OpenCV works.</p>
+<div class="weekly-plan">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Week</th>
+<th style="text-align: left;">Lecture</th>
+<th style="text-align: left;">Lab session</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><strong>Camera setup.</strong> Field of view, resolution, focus, exposure, and lighting.</td>
+<td style="text-align: left;"><a href="./setup/hardware.html">Set up the reCamera</a> and <a href="./labs/week-01.html">inspect a tray</a> under two lights. This is an ungraded practice session.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><strong>Images as data.</strong> Pixels, histograms, smoothing, and thresholding.</td>
+<td style="text-align: left;"><strong>Lab 1.</strong> Build an OpenCV pipeline to separate washers from the background and count them.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><strong>Segmentation.</strong> Morphology, connected components, false accepts, and false rejects.</td>
+<td style="text-align: left;"><strong>Lab 1 test.</strong> Count washers inside a marked area under changing light. Ship the tray only if exactly one is inside.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>Finding edges.</strong> Gradients, contours, circle fitting, and repeatability.</td>
+<td style="text-align: left;"><strong>Lab 2.</strong> Measure the same washer in pixels several times. Compare two ways of locating the outer rim.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><strong>Camera calibration.</strong> Perspective, lens distortion, and planar homography.</td>
+<td style="text-align: left;"><strong>Lab 2.</strong> Calibrate with a checkerboard. Convert pixels to millimeters and check measurements against a caliper.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><strong>Measurement uncertainty.</strong> Bias, parallax, and manufacturing tolerances.</td>
+<td style="text-align: left;"><strong>Lab 2 test.</strong> Inspect unfamiliar parts at different positions. Decide which meet the size specification.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><strong>Midterm.</strong> Analyze a failed inspection. Discuss when to change the lighting, geometry, or algorithm.</td>
+<td style="text-align: left;"><strong>Individual practical.</strong> Verify calibration, measure a part, and justify your decision. Then combine the presence and size checks with your team.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><strong>Learning from images.</strong> Convolutional networks, object detection, and dataset design.</td>
+<td style="text-align: left;"><strong>Lab 3.</strong> Label washers and hex nuts. Split images by capture session into training, validation, and test sets.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><strong>Training YOLO.</strong> Transfer learning, overlapping detections, precision, and recall.</td>
+<td style="text-align: left;"><strong>Lab 3.</strong> Fine-tune a detector on your laptop, choose a confidence threshold, and compare results with Lab 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><strong>Edge computing.</strong> Model export, quantization, and end-to-end latency.</td>
+<td style="text-align: left;"><strong>Lab 3 test.</strong> Run the detector on the reCamera. Check whether each kit has one washer and one nut. Compare accuracy and latency with laptop inference.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><strong>Tracking.</strong> Frame rate, motion blur, object identity, and line crossings.</td>
+<td style="text-align: left;"><strong>Lab 4.</strong> Track moving parts and count each forward crossing once, even when a part pauses or reverses.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><strong>Vision-guided manipulation.</strong> Coordinate frames, pick points, and motion during processing.</td>
+<td style="text-align: left;"><strong>Lab 4.</strong> Locate a part on the work surface. Measure position error and investigate what happens when you raise the part.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><strong>System integration.</strong> Operating limits, reliability, and recovery from errors.</td>
+<td style="text-align: left;"><strong>Lab 4.</strong> Connect detection, tracking, and localization. Test a fix for missed or duplicate events and measure the added delay.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">14</td>
+<td style="text-align: left;"><strong>Commissioning.</strong> How to communicate performance, limitations, and recovery procedures.</td>
+<td style="text-align: left;"><strong>Lab 4 final test and oral defense.</strong> Demonstrate counting and localization on fresh trials. Each teammate explains a result.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="grading" class="level2">
+<h2 class="anchored" data-anchor-id="grading"><span class="heading-emoji">📊</span> Grading</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Assessment</th>
+<th style="text-align: right;">Individual</th>
+<th style="text-align: right;">Team</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Four take-home coding assignments</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">In-class diagnoses for Labs 1–3 and oral defense for Lab 4</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quizzes</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Midterm</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Four live station tests</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">30%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><strong>70%</strong></td>
+<td style="text-align: right;"><strong>30%</strong></td>
+</tr>
+</tbody>
+</table>
 
 
 </section>
