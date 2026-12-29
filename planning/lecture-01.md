@@ -1,19 +1,13 @@
 # Week 1 lecture · Camera setup: from light to evidence
 
-**Course:** MECE E4900E · Industrial Machine Vision  
-**Slot:** Week 1, 1.5–2 hours  
-**Topic:** Field of view, resolution, focus, exposure, and lighting  
+**Course:** MECE E4900E · Industrial Machine Vision
+**Slot:** Week 1, 1.5–2 hours
+**Topic:** Field of view, resolution, focus, exposure, and lighting
 **Followed by:** [Week 1 lab](../site/labs/week-01.qmd)
 
 ## Purpose
 
 Students should leave knowing that camera setup is not a prelude to the algorithm; it determines what evidence the algorithm can possibly receive. The lecture uses the washer-in-pocket station as the running example and grounds every setup choice in how an image is formed, sensed, and reduced to a binary decision.
-
-The three readings are used as the theory spine:
-
-- **FPCV 1-1 Image Formation:** pinhole projection, lenses, focus, aperture, depth of field, and lens artifacts.
-- **FPCV 1-2 Image Sensing:** sensor pixels, color, exposure, noise, dynamic range, and camera response.
-- **FPCV 1-3 Binary Images:** thresholding, connected components, geometric moments, and binary segmentation.
 
 ## Learning outcomes
 
@@ -28,14 +22,17 @@ By the end of the lecture, students should be able to:
 
 ## Running example
 
-A 1,280-pixel-wide image covers 160 mm of the table:
+A 1,280 × 720 video frame (16:9) covers a 160 mm × 90 mm field of view on the table:
 
 ```text
-pixel scale = 160 mm / 1280 px = 0.125 mm/px
+horizontal pixel scale = 160 mm / 1280 px = 0.125 mm/px
+vertical pixel scale   = 90 mm / 720 px   = 0.125 mm/px
 0.5 mm washer rim ≈ 4 px
 ```
 
-Doubling the field width at the same sensor resolution leaves about two pixels across the rim. Use this example throughout the lecture and ask students to predict the consequences before revealing them.
+The field of view is an area; with square pixels, one pixel scale applies in both directions. Doubling the field dimensions at the same resolution leaves about two pixels across the rim. Use this example throughout the lecture and ask students to predict the consequences before revealing them.
+
+The reCamera 2002 uses an OV5647 sensor: still images are 4:3 (`2592 × 1944`), while the main video modes are 16:9 (`1920 × 1080` and `1280 × 720`); `640 × 480` is also available in 4:3. Always use the actual captured stream resolution in the calculation.
 
 ## Time budget
 
@@ -107,14 +104,14 @@ The 90-minute cut drops slide 8 (lens artifacts), slide 13 (color/response), sli
 
 **Time:** 6 min
 
-- Field of view is the table width seen at the working distance.
-- Pixel scale = field width / image width.
-- Working distance, lens focal length, and sensor size trade off: wider view means fewer pixels per part.
-- Use the running example: 1280 px / 160 mm = 0.125 mm/px; 0.5 mm rim ≈ 4 px.
-- Double the field width: rim ≈ 2 px. What survives smoothing or slight defocus?
+- Field of view is a table area: width × height, determined by working distance, lens focal length, and sensor size/aspect ratio.
+- Pixel scale = field width / image width (and field height / image height); for square pixels both are equal.
+- Wider field of view means fewer pixels per part.
+- Use the running example: 160 × 90 mm at 1280 × 720 (16:9 video) gives 0.125 mm/px; 0.5 mm rim ≈ 4 px.
+- Double both field dimensions: rim ≈ 2 px. What survives smoothing or slight defocus?
 - **Ask:** A feature must be at least 2–3 pixels across to be distinguishable from a shift; which setup changes increase that count without moving the part?
 
-**Visual:** two overhead frames of the same tray, one at 160 mm FOV and one at 320 mm; overlay same-size crop.
+**Visual:** two overhead frames of the same tray, one at 160 × 90 mm FOV and one at 320 × 180 mm FOV; overlay same-size crop.
 
 #### Slide 6 · Lens and focus
 
@@ -319,7 +316,7 @@ blur diameter b ∝ f² / N · |o - o’| / (o’ (o - f))
 
 **Time:** 5 min
 
-- **Framing:** whole pocket plus margin; measured FOV; pixels across smallest feature.
+- **Framing:** whole pocket plus margin; measured FOV (width × height); pixels across smallest feature.
 - **Focus:** focus on the part plane; check inner and outer rim; secure camera; note DOF.
 - **Exposure:** lock exposure/white balance; avoid clipping; inspect histogram; choose motion vs noise trade-off.
 - **Lighting:** diffuse, stable coarse position; record condition; capture reference frame.
@@ -359,7 +356,7 @@ blur diameter b ∝ f² / N · |o - o’| / (o’ (o - f))
 
 **Time:** 4 min
 
-1. A 1280-pixel image covers 200 mm. How many pixels span a 0.5 mm rim?
+1. A 1280-pixel-wide image covers a 200 mm-wide field of view. How many pixels span a 0.5 mm rim?
 2. A frame has a spike at 255 on the washer and a blurred rim. Which two setup changes come first?
 3. Why does a side shadow sometimes produce a second connected component?
 - Collect responses or discuss in pairs.
