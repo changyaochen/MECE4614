@@ -1,7 +1,7 @@
 ::: {.weekly-plan}
 | Week | Lecture | Lab session |
 |:---:|:---|:---|
-| 1 | **Camera setup.** Field of view, resolution, focus, exposure, and lighting. | [Set up the reCamera](setup/hardware.qmd) and [inspect a tray](labs/week-01.qmd) under two lights. This is an ungraded practice session. |
+| 1 | **Camera setup.** Field of view, resolution, focus, exposure, and lighting. | [Set up the reCamera](setup/hardware.qmd) and inspect a tray under two lights. This is an ungraded practice session. |
 | 2 | **Images as data.** Pixels, histograms, smoothing, and thresholding. | **Lab 1.** Build an OpenCV pipeline to separate washers from the background and count them. |
 | 3 | **Segmentation.** Morphology, connected components, false accepts, and false rejects. | **Lab 1 test.** Count washers inside a marked area under changing light. Ship the tray only if exactly one is inside. |
 | 4 | **Finding edges.** Gradients, contours, circle fitting, and repeatability. | **Lab 2.** Measure the same washer in pixels several times. Compare two ways of locating the outer rim. |
