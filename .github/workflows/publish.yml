@@ -23,6 +23,15 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      - name: Stamp last updated date and build SHA
+        run: |
+          date_str=$(TZ=America/New_York date +"%B %-d, %Y")
+          short_sha="${GITHUB_SHA::7}"
+          commit_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          build_html="Build <a href='${commit_url}'>${short_sha}</a>"
+          sed -i -E "s/Last updated at [^·\"]+ /Last updated at ${date_str} /" site/_quarto.yml
+          sed -i -E "s|Build [^\"]+|${build_html}|" site/_quarto.yml
+
       - name: Render and publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:

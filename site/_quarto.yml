@@ -24,7 +24,7 @@ website:
         href: setup.qmd
   page-footer:
     left: "MECE E4900E · Industrial Machine Vision"
-    right: "Spring 2027"
+    right: "Spring 2027 · Last updated at December 29, 2026 · Build local"
 
 format:
   html:
