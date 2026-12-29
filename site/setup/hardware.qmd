@@ -40,4 +40,6 @@ Open `station-check.png` and check the image at full size.
 
 Once the image is clear, keep the camera fixed. For each lamp position, record where the light is coming from and save an image of the empty pocket under that lighting. Use a new filename for each image so you can compare them later.
 
-Continue to the [Week 1 lab](../labs/week-01.qmd).
+---
+
+[← Return to Setup](../setup.qmd){rel="up"}

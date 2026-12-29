@@ -17,3 +17,7 @@ Before starting, follow [Hardware setup](../setup/hardware.qmd) to save a test i
 4. **Debrief (15 min).** Count how often a review tray shipped and how often a good tray went to review. Report both counts with their respective denominators, overall and by lighting. Pick a failure or borderline image, propose a single physical change, and predict which error it should reduce. Save the original images for Week 2.
 
 **Hand in for discussion.** One page containing the frozen rule, a labeled station diagram, the results table, and a pair of images supporting your proposed change. Explain one limit on generalizing from a single part and a single station.
+
+---
+
+[← Return to Labs](index.qmd){rel="up"}
