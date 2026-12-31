@@ -49,12 +49,6 @@ env/
 _site/
 site_libs/
 
-# R
-.Rhistory
-.RData
-.Rproj.user/
-.Ruserdata/
-
 # Local environment
 .env
 .env.*
@@ -62,3 +56,6 @@ site_libs/
 
 # Local course reference material
 /textbooks/fpcv/
+
+# Local generated figures
+**/figures/

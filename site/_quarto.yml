@@ -12,7 +12,7 @@ project:
     - setup.ps1
 
 website:
-  title: "MECE E4900E"
+  title: "MECE E4900"
   favicon: assets/microscope.png
   search: true
   navbar:
@@ -22,8 +22,10 @@ website:
         href: index.qmd
       - text: Setup
         href: setup.qmd
+      - text: Foundation
+        href: foundation.qmd
   page-footer:
-    left: "MECE E4900E · Industrial Machine Vision"
+    left: "MECE E4900 · Industrial Machine Vision"
     right: "Spring 2027 · Last updated at December 29, 2026 · Build local"
 
 format:
