@@ -1,0 +1,177 @@
+#thin-lens, #blur-circle {
+  --ink: var(--bs-body-color);
+  --paper: var(--bs-body-bg);
+  --ray: #cc570c;
+  --teal: #087f7a;
+  --sensor: #264960;
+  --blade: #36455a;
+  --guide: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 20%, var(--paper));
+  font-variant-numeric: tabular-nums;
+}
+
+body.quarto-dark :is(#thin-lens, #blur-circle) {
+  --ray: #ffac65;
+  --teal: #70d9cc;
+  --sensor: #9ac9ea;
+  --blade: #bccddd;
+}
+
+:is(#thin-lens, #blur-circle) svg {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  fill: currentColor;
+}
+
+.lens-bench, .blur-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 1rem;
+  font-size: 0.91rem;
+}
+
+.lens-bench {
+  margin-top: 0.5rem;
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--rule);
+}
+
+.lens-heading, .lens-setting, .blur-key, .blur-key > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lens-heading, .lens-setting {
+  justify-content: space-between;
+}
+
+.lens-setting {
+  margin-top: 0.35rem;
+}
+
+.lens-setting input {
+  font: inherit;
+  color: var(--teal);
+  font-weight: 500;
+  width: 6rem;
+  padding: 0.1rem 0.25rem;
+  text-align: right;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  appearance: textfield;
+}
+
+.lens-setting input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+#setting-i {
+  width: 13ch;
+}
+
+.lens-setting span {
+  white-space: nowrap;
+}
+
+.lens-setting i, .lens-results i {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 1.05em;
+}
+
+.lens-setting input:invalid {
+  border-color: var(--bs-danger);
+}
+
+#lens-error:empty {
+  display: none;
+}
+
+#lens-controls input[type=range], .blur-controls input {
+  display: block;
+  width: 100%;
+  accent-color: var(--teal);
+  margin: 0;
+  min-height: 1.4rem;
+}
+
+.lens-results {
+  align-self: center;
+}
+
+.lens-results dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.18rem 0.5rem;
+  margin: 0.2rem 0 0.55rem;
+}
+
+.lens-results dl:last-child { margin-bottom: 0; }
+.lens-results dt { font-weight: 400; }
+.lens-results dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.lens-note, .blur-key {
+  color: var(--guide);
+  font-size: 0.84rem;
+  margin-block: 0.6rem;
+}
+
+.blur-controls output {
+  float: right;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.blur-key {
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+.blur-key .focus-mark, .blur-key .limit-mark {
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.blur-key .focus-mark {
+  width: 10px;
+  height: 10px;
+  background: var(--ray);
+}
+
+.blur-key .sensor-mark {
+  width: 3px;
+  height: 16px;
+  background: var(--sensor);
+}
+
+.blur-key .limit-mark {
+  width: 16px;
+  height: 16px;
+  border: 1.5px dashed var(--ink);
+}
+
+@media (max-width: 46rem) {
+  .lens-bench { grid-template-columns: 1fr; }
+  .lens-results {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .lens-setting input { font-size: 16px; }
+}
+
+@media (max-width: 30rem) {
+  .blur-controls { grid-template-columns: 1fr; row-gap: 0; }
+}
+
+@media (pointer: coarse) {
+  #lens-controls input[type=range], .blur-controls input { min-height: 44px; }
+}
