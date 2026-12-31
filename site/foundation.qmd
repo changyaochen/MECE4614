@@ -1,0 +1,8 @@
+---
+title: Foundation
+toc: false
+---
+
+## [🔍]{.heading-emoji} Image formation {#image-formation}
+
+**[Focus and field of view](foundation/image-formation/thin-lens.qmd)** — Adjust a lens, aperture, and sensor to see how much of a scene fits in the image and which objects appear sharp.

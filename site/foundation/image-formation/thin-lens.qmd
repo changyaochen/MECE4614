@@ -1,0 +1,132 @@
+---
+title: Focus and field of view
+toc: false
+css: thin-lens.css
+---
+
+How much of a tray can you see, and how much can the parts vary in height before their edges blur? Adjust the camera below to explore both questions.
+
+```{=html}
+<noscript>Enable JavaScript to use the interactive lens diagrams.</noscript>
+<div id="thin-lens" hidden>
+  <svg id="field-diagram" role="img" aria-label="Top view of a thin lens and sensor">
+    <!-- Shared with the Week 1 thin-lens and field-of-view illustrations. -->
+    <defs>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".13">
+        <stop stop-color="#8ec6db"/>
+        <stop offset=".17" stop-color="#c6e8f4"/>
+        <stop offset=".46" stop-color="#f4fcff"/>
+        <stop offset=".75" stop-color="#c6e6f1"/>
+        <stop offset="1" stop-color="#6bacc8"/>
+      </linearGradient>
+      <g id="glass-lens" transform="translate(-660 -256)">
+        <path d="M660 65 C593 163 593 349 660 447 C727 349 727 163 660 65Z" fill="url(#glass)" stroke="#236680" stroke-width="3.6"/>
+        <path d="M648 107 C609 192 609 320 648 405" fill="none" stroke="#fff" stroke-width="5.5" opacity=".88"/>
+        <path d="M660 68 V444" stroke="#5c9fb5" stroke-width="1.7" stroke-dasharray="4 6"/>
+      </g>
+      <marker id="dimension-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto-start-reverse">
+        <path d="M0 0 L7 3 L0 6Z" fill="var(--guide)"/>
+      </marker>
+    </defs>
+    <g id="field-drawing"></g>
+  </svg>
+  <div class="lens-bench">
+    <div>
+      <div class="lens-heading">
+        <strong>Camera settings</strong>
+        <button type="button" class="btn btn-sm btn-link" id="reset-lens">Reset</button>
+      </div>
+      <div id="lens-controls"></div>
+      <div id="lens-error" role="alert"></div>
+    </div>
+    <div class="lens-results" aria-live="polite" aria-atomic="true">
+      <strong>Focus</strong>
+      <dl>
+        <dt>Working distance <i>o</i></dt><dd id="working-distance"></dd>
+        <dt>Aperture diameter <i>D</i></dt><dd id="aperture"></dd>
+        <dt>Magnification |<i>m</i>|</dt><dd id="magnification"></dd>
+      </dl>
+      <strong>Depth of field</strong>
+      <dl>
+        <dt>Near limit <i>o</i><sub>min</sub></dt><dd id="near"></dd>
+        <dt>Far limit <i>o</i><sub>max</sub></dt><dd id="far"></dd>
+        <dt>Total depth</dt><dd id="depth"></dd>
+      </dl>
+      <strong>Field of view</strong>
+      <dl>
+        <dt>Sensor (4:3)</dt><dd id="sensor-size"></dd>
+        <dt>Horizontal × vertical</dt><dd id="angles"></dd>
+        <dt>Width × height</dt><dd id="coverage"></dd>
+      </dl>
+    </div>
+  </div>
+  <p class="lens-note">The top view is schematic. Changing the focal length keeps the same working distance when possible. Move the sensor to change focus. The blur limit is the largest spot diameter you accept as sharp.</p>
+</div>
+```
+
+## [🟠]{.heading-emoji} Blur circles and depth of field {#blur-circles}
+
+Imagine a group photo with the middle row in focus. Light from a point in the front or back row spreads into a small disk on the sensor, called a **circle of confusion**. The **depth of field** is the range of distances where that disk stays within the blur limit you choose.
+
+```{=html}
+<div id="blur-circle" hidden>
+  <div class="blur-controls">
+    <label for="row-spacing">Row spacing <output id="spacing-value" for="row-spacing"></output>
+      <input type="range" id="row-spacing" min="0" max="30" value="10">
+    </label>
+    <label for="group-stop">F-number <output id="stop-value" for="group-stop"></output>
+      <input type="range" id="group-stop">
+    </label>
+  </div>
+  <svg id="group-beams" role="img" aria-label="Ray paths near the sensor and enlarged blur circles"></svg>
+  <div class="blur-key">
+    <span><i class="focus-mark"></i>Rays meet</span>
+    <span><i class="sensor-mark"></i>Sensor</span>
+    <span><i class="limit-mark"></i><span id="blur-key"></span></span>
+  </div>
+  <p id="group-status" role="status"></p>
+</div>
+<script src="thin-lens.js"></script>
+```
+
+**Try it.** Start at f/2.8 with the rows 500 mm apart. Increase the f-number one step at a time until you reach f/8. Which of the two outer rows comes within the blur limit first? Then change only the sensor width. What happens to the field of view and the depth of field?
+
+::: {.callout-note collapse="true" title="How the model works"}
+
+All distances use the same units in the equations. In this ideal thin-lens model, we measure the working distance $o$ from the lens to the plane of best focus. The image distance $i$ runs from the lens to the sensor. For a real lens, the front of the housing can be some distance from the optical reference plane.
+
+The thin-lens equation gives the focus distance. The f-number $N$ sets the effective aperture diameter $D$.
+
+$$
+\frac{1}{f}=\frac{1}{o}+\frac{1}{i},
+\qquad
+o=\frac{fi}{i-f},
+\qquad
+D=\frac{f}{N}.
+$$
+
+The controls cover real images from 1:1 magnification out to a working distance of 100 m. The active sensor stays at 4:3, from 3.6 × 2.7 mm up to a 32 × 24 mm crop of a 36 × 24 mm sensor.
+
+For either sensor dimension $S$, the field angle $\theta$ and the corresponding span $L$ at the plane of focus are
+
+$$
+\theta=2\tan^{-1}\left(\frac{S}{2i}\right),
+\qquad L=\frac{S}{|m|},
+\qquad |m|=\frac{i}{o}.
+$$
+
+At an object distance $d$, the blur diameter is $|i-f-fi/d|/N$. Choose the largest acceptable diameter $c$ for your task. For example, a one-pixel limit on a sensor with 1.4 µm pixel pitch gives $c=1.4$ µm. The initial 30 µm is an example for a group photo.
+
+$$
+o_{\min}=\frac{fi}{i-f+Nc},
+\qquad
+o_{\max}=\frac{fi}{i-f-Nc}.
+$$
+
+When $i-f\leq Nc$, the far limit is infinity. Otherwise the total depth is $o_{\max}-o_{\min}$. This model considers geometric defocus only. Diffraction, lens aberrations and image processing also affect sharpness in a real camera.
+
+:::
+
+---
+
+[← Return to Foundation](../../foundation.qmd#image-formation){rel="up"}
