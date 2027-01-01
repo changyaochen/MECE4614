@@ -23,15 +23,18 @@
     };
   }
 
-  const rounded = (x, places) => Number(x.toFixed(places));
-  const decimal = (x, places) => x.toLocaleString('en-US', { maximumFractionDigits: places });
-  function length(mm, precision = 2) {
+  // Round the display only. The lens equation is sensitive to small changes in i − f.
+  const decimal = new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 1, maximumFractionDigits: 1
+  }).format;
+  const microns = mm => decimal(mm * 1000) + ' µm';
+  const millimetres = mm => decimal(mm) + ' mm';
+  function length(mm) {
     if (!Number.isFinite(mm)) return '∞';
-    if (mm === 0) return '0 mm';
-    if (mm < 1) return decimal(mm * 1000, 2) + ' µm';
-    if (mm < 10000) return decimal(mm, precision) + ' mm';
-    if (mm >= 1e7) return decimal(mm / 1e6, 2) + ' km';
-    return decimal(mm / 1000, 4) + ' m';
+    if (mm > 0 && mm < 1) return microns(mm);
+    if (mm < 10000) return millimetres(mm);
+    if (mm >= 1e7) return decimal(mm / 1e6) + ' km';
+    return decimal(mm / 1000) + ' m';
   }
 
   const settings = [
@@ -71,6 +74,17 @@
     update();
   }
 
+  function showSetting(key, input, editing) {
+    // With a short lens the rounded display can fall below the true minimum.
+    // Restore the precise bounds and value together when editing.
+    const format = editing ? x => Number(x.toFixed(8)) : decimal;
+    if (key === 'i') {
+      input.min = format(state.f + extensionMin(state.f));
+      input.max = format(2 * state.f);
+    }
+    input.value = format(state[key]);
+  }
+
   for (const [key, label, unit, min, max, step] of settings) {
     const id = 'setting-' + key;
     const low = key === 'N' ? 0 : min;
@@ -87,6 +101,7 @@
     const number = el(id);
     const slider = el(id + '-slider');
     slider.addEventListener('input', () => setParameter(key, sliderValue(key, slider.valueAsNumber)));
+    number.addEventListener('focus', () => showSetting(key, number, true));
     number.addEventListener('input', () => {
       if (number.validity.valid) {
         setParameter(key, number.valueAsNumber);
@@ -103,33 +118,34 @@
   function update() {
     const data = optics(state);
     el('lens-error').textContent = '';
-    const digits = state.f < 10 ? 8 : state.f < 100 ? 6 : 5;
-    el('setting-i').min = rounded(state.f + extensionMin(state.f), digits);
-    el('setting-i').max = rounded(2 * state.f, digits);
     for (const [key, , unit] of settings) {
       const input = el('setting-' + key);
       const slider = el('setting-' + key + '-slider');
-      const value = rounded(state[key], key === 'i' ? digits : 4);
-      if (document.activeElement !== input) input.value = value;
+      const value = decimal(state[key]);
+      if (document.activeElement !== input) showSetting(key, input, false);
       slider.value = sliderPosition(key, state[key]);
       slider.setAttribute('aria-valuetext', key === 'N' ? 'f/' + value : value + ' ' + unit);
     }
+    el('sensor-offset').textContent = decimal(state.i) === decimal(state.f)
+      ? `i − f = ${microns(state.i - state.f)}. ` : '';
     el('working-distance').textContent = length(data.o);
-    el('aperture').textContent = decimal(data.diameter, 3) + ' mm';
-    el('magnification').textContent = Number(data.m.toPrecision(4)) + '×';
-    el('near').textContent = length(data.near, data.depth < 1 ? 4 : 2);
-    el('far').textContent = length(data.far, data.depth < 1 ? 4 : 2);
+    el('aperture').textContent = length(data.diameter);
+    el('magnification').textContent = '1:' + decimal(1 / data.m);
+    // Use smaller units when both limits would otherwise look identical.
+    const limitLength = data.depth < 0.1 ? microns : data.depth < 100 ? millimetres : length;
+    el('near').textContent = limitLength(data.near);
+    el('far').textContent = limitLength(data.far);
     el('depth').textContent = length(data.depth);
-    el('sensor-size').textContent = `${decimal(state.width, 3)} × ${decimal(data.height, 3)} mm`;
-    el('angles').textContent = `${decimal(data.horizontal, 2)}° × ${decimal(data.vertical, 2)}°`;
+    el('sensor-size').textContent = `${decimal(state.width)} × ${decimal(data.height)} mm`;
+    el('angles').textContent = `${decimal(data.horizontal)}° × ${decimal(data.vertical)}°`;
     const field = data.fieldWidth >= 10000
-      ? `${decimal(data.fieldWidth / 1000, 3)} × ${decimal(data.fieldHeight / 1000, 3)} m`
-      : `${decimal(data.fieldWidth, 2)} × ${decimal(data.fieldHeight, 2)} mm`;
+      ? `${decimal(data.fieldWidth / 1000)} × ${decimal(data.fieldHeight / 1000)} m`
+      : `${decimal(data.fieldWidth)} × ${decimal(data.fieldHeight)} mm`;
     el('coverage').textContent = field;
     el('group-stop').value = sliderPosition('N', state.N);
-    el('stop-value').textContent = 'f/' + state.N;
-    el('group-stop').setAttribute('aria-valuetext', 'f/' + state.N);
-    el('blur-key').textContent = state.limit + ' µm limit';
+    el('stop-value').textContent = 'f/' + decimal(state.N);
+    el('group-stop').setAttribute('aria-valuetext', el('stop-value').textContent);
+    el('blur-key').textContent = decimal(state.limit) + ' µm limit';
     drawField(data);
     drawBlur(data);
   }
@@ -171,7 +187,7 @@
     const heading = 'font-weight="500"';
     svg.setAttribute('viewBox', `0 0 ${w} 218`);
     svg.setAttribute('height', 218);
-    svg.setAttribute('aria-label', `Light from a field ${length(data.fieldWidth)} wide passes through the lens onto a ${state.width} by ${rounded(data.height, 3)} mm sensor. The aperture diameter is ${length(data.diameter)}.`);
+    svg.setAttribute('aria-label', `Light from a field ${length(data.fieldWidth)} wide passes through the lens onto a ${decimal(state.width)} by ${decimal(data.height)} mm sensor. The aperture diameter is ${length(data.diameter)}.`);
     el('field-drawing').innerHTML = `
       <g font-size="${small ? 12 : 15}" transform="translate(0 105)">
         ${text(x, -86, small ? 'Field' : 'Field of view', 'middle', heading)}
@@ -199,7 +215,7 @@
         ${line(`M${x} 74V86M${lens} 65V86M${end} 67V86`, guide)}
         ${line(`M${x+1} 81H${lens-2}M${lens+2} 81H${end-1}`, guide, 1.1, arrows)}
         ${text((x+lens)/2, 103, 'o = ' + length(data.o))}
-        ${text((lens+end)/2, 103, small ? 'i' : 'i = ' + el('setting-i').value + ' mm')}
+        ${text((lens+end)/2, 103, small ? 'i' : 'i = ' + millimetres(state.i))}
       </g>`;
   }
 
@@ -235,7 +251,8 @@
       const y = 28 + step * (j + 0.5);
       const name = ['Front', 'Middle', 'Back'][j];
       const blur = blurs[j];
-      const label = decimal(blur, 2) + ' µm';
+      const label = d !== data.o && blur < 0.05 ? '<0.1 µm' : decimal(blur) + ' µm';
+      const distance = gap < 100 ? length(d) : decimal(d / 1000) + ' m';
       const h = blur * rayScale;
       // In the zoomed view, both marginal rays have the same slope in
       // each row. Extend the front rays past the sensor with dashes.
@@ -247,7 +264,7 @@
       const sy = slim ? y - 8 : y;
       diagram += `
         ${text(1, y-4, name, 'start', 'font-weight="500"')}
-        ${text(1, y+15, decimal(d / 1000, 4) + ' m', 'start')}
+        ${text(1, y+15, distance, 'start')}
         ${line(`M${start} ${y}H${end}`, 'var(--rule)', 1, dashed)}
         <path d="M${a}L${top}L${bottom}L${b}Z" fill="${shade}"/>
         ${line(`M${a}L${top}M${b}L${bottom}`, ray, 1.9)}
@@ -261,7 +278,7 @@
     });
     svg.innerHTML = diagram + '</g>';
     svg.setAttribute('aria-label', descriptions.join('. '));
-    el('spacing-value').textContent = length(gap, 1);
+    el('spacing-value').textContent = length(gap);
     el('row-spacing').setAttribute('aria-valuetext', el('spacing-value').textContent);
     const count = blurs.filter(blur => blur <= state.limit + 1e-9).length;
     el('group-status').textContent = [

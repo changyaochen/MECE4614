@@ -60,7 +60,7 @@ How much of a tray can you see, and how much can the parts vary in height before
       </dl>
     </div>
   </div>
-  <p class="lens-note">The top view is schematic. Changing the focal length keeps the same working distance when possible. Move the sensor to change focus. The blur limit is the largest spot diameter you accept as sharp.</p>
+  <p class="lens-note"><span id="sensor-offset"></span>The top view is schematic. Changing the focal length keeps the same working distance when possible. Move the sensor to change focus. The blur limit is the largest spot diameter you accept as sharp.</p>
 </div>
 ```
 
@@ -107,12 +107,20 @@ $$
 
 The controls cover real images from 1:1 magnification out to a working distance of 100 m. The active sensor stays at 4:3, from 3.6 × 2.7 mm up to a 32 × 24 mm crop of a 36 × 24 mm sensor.
 
+The minus sign in the **signed magnification** $m=-i/o$ indicates that the image is inverted. The simulation shows the ratio of image size to object size.
+
+$$
+|m|=\frac{\text{image size}}{\text{object size}}
+=\frac{i}{o}=\frac{i-f}{f}.
+$$
+
+At the default settings, a magnification of 1:59.0 means a 59 mm object forms a 1 mm image on the sensor.
+
 For either sensor dimension $S$, the field angle $\theta$ and the corresponding span $L$ at the plane of focus are
 
 $$
 \theta=2\tan^{-1}\left(\frac{S}{2i}\right),
-\qquad L=\frac{S}{|m|},
-\qquad |m|=\frac{i}{o}.
+\qquad L=\frac{S}{|m|}.
 $$
 
 At an object distance $d$, the blur diameter is $|i-f-fi/d|/N$. Choose the largest acceptable diameter $c$ for your task. For example, a one-pixel limit on a sensor with 1.4 µm pixel pitch gives $c=1.4$ µm. The initial 30 µm is an example for a group photo.
